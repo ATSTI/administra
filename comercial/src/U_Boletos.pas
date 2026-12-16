@@ -344,6 +344,7 @@ type
   public
     varLocal : String;
     ID_VENDA, ID_RECEBIMENTO : Integer;
+    impinstrucao : integer;
     { Public declarations }
     procedure BANCO_SELECIONADO;
     procedure CRIA_BOLETO_MEMORIA;
@@ -541,6 +542,65 @@ begin
                   Instrucao3 := s_bancoINSTRUCAO3.AsString;
                 end;
               end;
+              /// inicio sicredi  multa juros
+            if (especie_DOC = 'REMESSA') then
+              begin
+                if (s_bancoN_BANCO.AsString = '748') then // Banco do Brasil
+                begin
+                  if (s_bancoLAYOUT_RM.AsString = 'c240') then
+                    if (s_bancoESPECIEDOC.AsString = 'DM') then
+                       Titulo.EspecieDoc        := '02'; //EspecieDoc;
+                  // Passo valores iniciais
+                  ValorMoraJuros := 3; // Isento
+                  PercentualMulta := s_bancoPERCMULTA.Value;
+                  case StrToInt(s_bancoPROTESTO.AsString) of
+                    // 00: TItulo.DataProtesto := cobBradesco;// 00 - Sem de instruções
+                    01: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,1); //01 - Cobrar juros (Dispensável se informado o valor a ser cobrado por dia de atraso).
+                    03: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,3);//03 - Protestar no 3º dia útil após vencido
+                    04: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,4);//04 - Protestar no 4º dia útil após vencido
+                    05: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,5);//05 - Protestar no 5º dia útil após vencido
+                    //06: TItulo.DataProtesto :=  //06 - Indica Protesto em dias corridos, com prazo de 6 a 29, 35 ou 40 dias Corridos.
+                    //07: TItulo.DataProtesto :=  //07 - Não protestar
+                    10: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,10);//10 - Protestar no 10º dia corrido após vencido
+                    15: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,15);//15 - Protestar no 15º dia corrido após vencido
+                    20: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,20);//20 - Protestar no 20º dia corrido após vencido
+                    //22: TItulo.DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,21)//22 - Conceder desconto só até a data estipulada
+                    25: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,25);//25 - Protestar no 25º dia corrido após vencido
+                    30: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,30);//30 - Protestar no 30º dia corrido após vencido
+                    45: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,45);//45 - Protestar no 45º dia corrido após vencido
+                  else
+                    DataProtesto := ds_crDATAVENCIMENTO.AsDateTime;
+                  end;
+                  // TItulo.DataProtesto :=
+                  //titulo.Instrucao1
+                  if (s_bancoMORAJUROS.AsString = '1-Diario') then
+                  begin
+                    ValorMoraJuros := s_bancoPERCMULTA.Value;
+                    CodigoMora := '1';
+                  end;
+                  if (s_bancoMORAJUROS.AsString = '2-Mensal') then
+                  begin
+                    ValorMoraJuros := s_bancoPERCMULTA.Value;
+                    CodigoMora := '2';
+                  end;
+                  if (s_bancoMORAJUROS.AsString = '3-Isento') then
+                    ValorMoraJuros := 0; // Isento
+
+                  DataMoraJuros := IncDay(ds_crDATAVENCIMENTO.AsDateTime,1);
+
+                  //if (s_bancoPERCMULTA.Value > 0) then
+                  //  Titulo.PercentualMulta := s_bancoPERCMULTA.Value;
+
+                  Instrucao1 := s_bancoPROTESTO.AsString;
+                  TipoDiasProtesto := diUteis;
+                  Instrucao2 := s_bancoINSTRUCAO1.AsString;
+                  Instrucao3 := s_bancoINSTRUCAO3.AsString;
+                end;
+              end;
+
+              /// fim sicredi   juros multa
+
+
 
               if (s_bancoACEITE.AsString = 'S') then
                 Titulo.Aceite            := atSim
@@ -577,7 +637,7 @@ begin
                   341: Titulo.NossoNumero := IntToStrZero(varNossoNumero,8);// 341 - Banco Itau
                   399: Titulo.NossoNumero := IntToStrZero(varNossoNumero,10);// 399 - Banco HSBC
                   409: Titulo.NossoNumero := IntToStrZero(varNossoNumero,10);// 409 - Banco Unicanco
-                  748: Titulo.NossoNumero := IntToStrZero(varNossoNumero,6);// 748 - Banco Sicredi
+                  748: Titulo.NossoNumero := IntToStrZero(varNossoNumero,5);// 748 - Banco Sicredi
                   353: Titulo.NossoNumero := IntToStrZero(varNossoNumero,10);// 353 - SANTANDER
                 end;
               end;
@@ -592,7 +652,7 @@ begin
                   341: Titulo.NossoNumero := IntToStrZero(0,8);// 341 - Banco Itau
                   399: Titulo.NossoNumero := IntToStrZero(0,10);// 399 - Banco HSBC
                   409: Titulo.NossoNumero := IntToStrZero(0,10);// 409 - Banco Unicanco
-                  748: Titulo.NossoNumero := IntToStrZero(0,6);// 748 - Banco Sicredi
+                  748: Titulo.NossoNumero := IntToStrZero(0,5);// 748 - Banco Sicredi
                   353: Titulo.NossoNumero := IntToStrZero(0,10);// 353 - SANTANDER
                 end;
               end;
@@ -602,7 +662,9 @@ begin
                  ACBrBoleto1.Cedente.AgenciaDigito := PadRight(s_bancoDIGITO_AGENCIA.AsString, 2, '0');
                  if (s_bancoRESP_EMISSAO.AsString = 'Cliente Emite') then
                     ACBrBoleto1.Cedente.Modalidade := '3';
-                 NossoNumero := numero_ano + '2' + IntToStrZero(varNossoNumero,5);
+                // NossoNumero := numero_ano + '2' + IntToStrZero(varNossoNumero,5); MANOEL 15/01/2026
+                NossoNumero :=  IntToStrZero(varNossoNumero,5);
+
                     //Titulo.Carteira := '1';
               end;
               if ((s_bancoN_BANCO.AsString = '001')) then
@@ -629,10 +691,12 @@ begin
               Sacado.CEP        := s_clienteCEP.AsString; //CEP;
               ValorAbatimento   := 0; //ValorAbatimento;
               DataAbatimento    := ds_crDATAVENCIMENTO.AsDateTime;// - 5;
+              if (impinstrucao = 0) then
               Mensagem.Text  := s_bancoINSTRUCAO1.AsString;
               //Titulo.Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO2.AsString;
-              Mensagem.Text  := Titulo.Mensagem.Text + 'Valor Juros por Dia ' + FormatCurr('R$ #,##0.00', ((ds_crVALOR_RESTO.AsFloat * ((s_bancoPERCMULTA.AsFloat/30)/100)))); // val_dia ;
-              Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO3.AsString;
+              //230/01/2026 Mensagem.Text  := Titulo.Mensagem.Text + 'Valor Juros por Dia ' + FormatCurr('R$ #,##0.00', ((ds_crVALOR_RESTO.AsFloat * ((s_bancoPERCMULTA.AsFloat/30)/100)))); // val_dia ;
+              Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO2.AsString;
+              //Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO3.AsString;
               Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO4.AsString;
 
               LocalPagamento := s_bancoLOCALPGTO.AsString;
@@ -690,6 +754,7 @@ end;
 
 procedure TF_Boletos.btn2Click(Sender: TObject);
 begin
+  impinstrucao := 0 ;
   especie_DOC := '';
 
    ACBrBoleto1.ListadeBoletos.Clear;
@@ -968,6 +1033,7 @@ end;
 procedure TF_Boletos.btn3Click(Sender: TObject);
 var Dia_atual : string;
 begin
+  impinstrucao := 1;
   especie_DOC := 'REMESSA';
   if (not s_empresa.Active) then
      s_empresa.Open;

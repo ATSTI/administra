@@ -417,6 +417,12 @@ type
     cbSSLLib: TComboBox;
     lSSLLib1: TLabel;
     cbSSLType: TComboBox;
+    sdsItensNFOBS_1: TStringField;
+    sdsItensNFEMBALAGEM: TStringField;
+    cdsItensNFOBS_1: TStringField;
+    cdsItensNFEMBALAGEM: TStringField;
+    sdsItensNFCPRODANP: TStringField;
+    cdsItensNFCPRODANP: TStringField;
     procedure Button1Click(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure sbtnGetCertClick(Sender: TObject);
@@ -438,6 +444,9 @@ type
   private
     path_nfce: String;
     nova_nota: String;
+    num_certificado : String;
+    caminho_certificado : String;
+    senha_certificado : String;
     codnf: Integer;
     totalNFCe: Double;
     totalNFCeTrib: Double;
@@ -549,7 +558,7 @@ begin
   ACBrNFe1.Configuracoes.Geral.IdCSC := id_tk;
   ACBrNFe1.Configuracoes.Geral.CSC := tk;
 
-  edtCaminho.Text := 's';
+ // edtCaminho.Text := 's';
   ACBrNFe1.Configuracoes.Geral.SSLLib := libWinCrypt;
   ACBrNFe1.Configuracoes.Geral.SSLCryptLib := cryWinCrypt;
   ACBrNFe1.Configuracoes.Geral.SSLHttpLib := httpWinINet;
@@ -564,8 +573,8 @@ begin
     infRespTec.fone := '19992159534';
   end;}
 
-  //ACBrNFe1.Configuracoes.Certificados.ArquivoPFX  := edtCaminho.Text;
-  //ACBrNFe1.Configuracoes.Certificados.Senha       := edtSenha.Text;
+  ACBrNFe1.Configuracoes.Certificados.ArquivoPFX  := edtCaminho.Text;
+  ACBrNFe1.Configuracoes.Certificados.Senha       := edtSenha.Text;
 
   //edtSenha.text := ACBrNFe1.Configuracoes.Certificados.NumeroSerie;
   //edtSenha.Text := ACBrNFe1.Configuracoes.Certificados.DadosPFX;
@@ -793,6 +802,44 @@ begin
     {  TpcnFormaPagamento = (fpDinheiro, fpCheque, fpCartaoCredito, fpCartaoDebito, fpCreditoLoja,
                         fpValeAlimentacao, fpValeRefeicao, fpValePresente, fpValeCombustivel,
                         fpOutro}
+
+with pag.Add do
+begin
+
+  tPag := fpCreditoLoja;
+
+  if (edtRecebimento.Text = '1-DINHEIRO') then
+    tPag := fpDinheiro
+  else if ((edtRecebimento.Text = '2-CHEQUE') or (edtRecebimento.Text = '2-CHEQUE-PRÉ')) then
+    tPag := fpCheque
+  else if (edtRecebimento.Text = '6-CARTÃO CRÉDITO') or
+          (edtRecebimento.Text = '18-VISA CRÉDITO') or
+          (edtRecebimento.Text = '20-MASTER CRÉDITO') then
+  begin
+    tPag := fpCartaoCredito;
+    tpIntegra := tiPagNaoIntegrado;
+  end
+  else if (edtRecebimento.Text = '7-CARTÃO DÉBITO') or
+          (edtRecebimento.Text = '19-VISA DÉBITO') or
+          (edtRecebimento.Text = '21-MASTER DÉBITO') then
+  begin
+    tPag := fpCartaoDebito;
+    tpIntegra := tiPagNaoIntegrado;
+  end
+
+  else if (edtRecebimento.Text = '17-PIX')then
+   begin
+    tPag := fpPagamentoInstantaneo;
+    tpIntegra := tiPagNaoIntegrado;
+   end
+
+  else
+    tPag := fpOutro;
+
+    vPag := sqlBuscaNota.FieldByName('VALOR').AsFloat;
+end;
+
+   {
     with pag.Add do
     begin
       tPag := fpCreditoLoja;
@@ -808,12 +855,13 @@ begin
         (edtRecebimento.Text = '19-VISA DÉBITO') or
         (edtRecebimento.Text = '21-MASTER DÉBITO') then
         tPag := fpCartaoDebito
+        tpIntegra := tiPagNaoIntegrado;
       else
         tPag := fpOutro;
 
       vPag := sqlBuscaNota.fieldByName('VALOR').AsFloat;
     end;
-
+    }
 
     pegaTributos(cdsItensNFCODMOVIMENTO.AsInteger, 0);
     if (not sqlTotal_tributos.IsEmpty)  then
@@ -997,6 +1045,8 @@ begin
         Prod.qTrib    := cdsItensNFQUANTIDADE.AsFloat;
         Prod.vUnTrib  := cdsItensNFVALTOTAL.AsFloat/cdsItensNFQUANTIDADE.AsFloat;
 
+
+
         Prod.NCM      := cdsItensNFNCM.AsString;
         Prod.EXTIPI   := '';
 
@@ -1023,6 +1073,16 @@ begin
         Prod.vDesc    := cdsItensNFVALOR_DESCONTO.AsCurrency;
         Prod.vOutro   := cdsItensNFVALOR_OUTROS.AsCurrency;
         Prod.vSeg     := cdsItensNFVALOR_SEGURO.AsCurrency;
+
+        if cdsItensNFCPRODANP.AsString <> '' then
+        begin
+          with Prod.comb do
+            begin
+              cProdANP := StrToInt(cdsItensNFCPRODANP.asString);
+              descANP  := cdsItensNFEMBALAGEM.AsString;
+              UFcons   := 'SP';
+           end;
+        end;
 
         with Imposto do
         begin
@@ -1456,6 +1516,11 @@ begin
     cbHttpLib.ItemIndex := INI.ReadInteger('NFCe1','HttpLib', 0);
     cbXmlSignLib.ItemIndex := INI.ReadInteger('NFCe1','XmlSignLib', 0);
     cbSSLType.ItemIndex := INI.ReadInteger('NFCe1','SSLType', 0);
+    num_certificado := INI.ReadString('NFCe1','Certificado','');
+    caminho_certificado := INI.ReadString('NFCe1','Caminho_certificado','');
+    senha_certificado := INI.ReadString('NFCe1','Senha_certificado','');
+    rbPorMes.Checked := INI.ReadBool('NFCe1','SepararPorMES', True);
+
 
   finally
      INI.Free ;
@@ -1479,6 +1544,11 @@ begin
     if ( not DirectoryExists(edit1.Text)) then
        CreateDir(edit1.Text);
   end;
+
+   edtNumSerie.Text :=  num_certificado ;
+   edtCaminho.Text :=  caminho_certificado;
+   edtSenha.Text :=  senha_certificado;
+
 end;
 
 procedure TfNFCe.sbtnGetCertClick(Sender: TObject);
@@ -1745,6 +1815,7 @@ begin
 
     lblCancelamento.Caption := 'Chave ' + acbrnfe1.NotasFiscais.Items[0].NFe.procNFe.chNFe;
     ACBrNFe1.EventoNFe.idLote := 1;
+    idLote := '1';
     with ACBrNFe1.EventoNFe.Evento.Add do
     begin
       infEvento.tpAmb := acbrnfe1.NotasFiscais.Items[0].NFe.Ide.tpAmb;

@@ -1,6 +1,6 @@
 inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
-  Left = 60
-  Top = 137
+  Left = 264
+  Top = 132
   Width = 800
   Height = 467
   OldCreateOrder = True
@@ -74,7 +74,7 @@ inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
       ParentFont = False
     end
     object Label4: TLabel
-      Left = 218
+      Left = 231
       Top = 10
       Width = 68
       Height = 13
@@ -141,14 +141,14 @@ inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
     object DBEdit1: TDBEdit
       Left = 114
       Top = 7
-      Width = 92
+      Width = 113
       Height = 21
       DataField = 'DI_NUMDI'
       DataSource = DtSrc
       TabOrder = 0
     end
     object DBEdit2: TDBEdit
-      Left = 294
+      Left = 304
       Top = 9
       Width = 109
       Height = 21
@@ -311,11 +311,6 @@ inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
       FieldName = 'DI_CODDI'
       Required = True
     end
-    object cdsDIDI_NUMDI: TStringField
-      FieldName = 'DI_NUMDI'
-      Required = True
-      Size = 10
-    end
     object cdsDIDI_DATA: TDateField
       FieldName = 'DI_DATA'
       EditMask = '!99/99/0000;1;_'
@@ -348,6 +343,10 @@ inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
     object cdsDICODMOVIMENTO: TIntegerField
       FieldName = 'CODMOVIMENTO'
     end
+    object cdsDIDI_NUMDI: TStringField
+      FieldName = 'DI_NUMDI'
+      Required = True
+    end
   end
   object sdsDI: TSQLDataSet
     CommandText = 
@@ -366,11 +365,6 @@ inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
     object sdsDIDI_CODDI: TIntegerField
       FieldName = 'DI_CODDI'
       Required = True
-    end
-    object sdsDIDI_NUMDI: TStringField
-      FieldName = 'DI_NUMDI'
-      Required = True
-      Size = 10
     end
     object sdsDIDI_DATA: TDateField
       FieldName = 'DI_DATA'
@@ -401,6 +395,10 @@ inherited fDeclaracaoImportacao: TfDeclaracaoImportacao
     end
     object sdsDICODMOVIMENTO: TIntegerField
       FieldName = 'CODMOVIMENTO'
+    end
+    object sdsDIDI_NUMDI: TStringField
+      FieldName = 'DI_NUMDI'
+      Required = True
     end
   end
 end

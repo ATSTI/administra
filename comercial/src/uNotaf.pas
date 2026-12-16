@@ -644,7 +644,8 @@ begin
       ', NOTAFISCAL' +
       ', ICMS_DESTACADO ' +
       ', MODELO FROM SERIES WHERE CODSERIE = ' +
-      IntToStr(dmnf.cds_empresaCODIGO.AsInteger);
+    QuotedStr(dmnf.cds_empresaCODIGO.AsString);
+    //IntToStr(dmnf.cds_empresaCODIGO.AsInteger);
     dm.cdsBusca.Open;
     if (not dm.cdsBusca.IsEmpty) then
     begin
@@ -858,7 +859,8 @@ begin
       ', NOTAFISCAL' +
       ', ICMS_DESTACADO ' +
       ', MODELO FROM SERIES WHERE CODSERIE = ' +
-      IntToStr(dmnf.cds_empresaCODIGO.AsInteger);
+      QuotedStr(dmnf.cds_empresaCODIGO.AsString);
+      //IntToStr(dmnf.cds_empresaCODIGO.AsInteger);
     dm.cdsBusca.Open;
     if (not dm.cdsBusca.IsEmpty) then
     begin
@@ -1948,9 +1950,11 @@ begin
       end;
     end;
   end;
+  {  comentado dia 07/05/2026 Manoel
+
   if (not calcman.Checked) then
     dmnf.cds_nfVALOR_TOTAL_NOTA.AsFloat := dmnf.cds_nfVALOR_PRODUTO.AsFloat + dmnf.cds_nfVALOR_ICMS_SUBST.AsFloat + dmnf.cds_nfVALOR_IPI.AsFloat + dmnf.cds_nfVALOR_FRETE.AsFloat - dmnf.cds_nfVALOR_DESCONTO.AsFloat;
-
+  }
   gravarDadosNFe310;
   if ((ChkComp.Checked) or (dmnf.cds_nfNFE_FINNFE.AsString  = 'fnComplementar')  or (dmnf.cds_nfNFE_FINNFE.AsString  = 'fnDevolucao')) then
   begin

@@ -1,6 +1,6 @@
 inherited fVendaFinalizar: TfVendaFinalizar
-  Left = 3
-  Top = 2
+  Left = 174
+  Top = 4
   Width = 791
   Height = 562
   Caption = 'Gera Contas a Receber - Finaliza Vendas'

@@ -95,6 +95,7 @@ begin
   end;
   if (versaoSistema <> versao) then
   begin
+    {
     if (versaoSistema = '1.0.0.11') then
     begin
       executaDDL('COMPRA','PRAZO','VARCHAR(40)');
@@ -157,8 +158,7 @@ begin
       executaScript('fluxoentradasaidasintetico.sql');
       executaScript('insere_estoque.sql');
       executaScript('insere_vlrBase.sql');
-      {ExecutaSql('UPDATE MOVIMENTODETALHE SET LOTE = null where LOTE = ' +
-        QuotedStr(''));}
+
       mudaVersao('1.0.0.16');
     end; // Fim Ataulizacao Versao 1.0.0.15
 
@@ -955,37 +955,14 @@ begin
       try
         executaSql('ALTER TABLE PAGAMENTO ALTER USERID TYPE TEXTO3');
       except
-      end;  
+      end;
       executaScript('baixaTitulosPag.sql');
       mudaVersao('1.0.0.89');
     end; // Fim Atualizacao Versao 1.0.0.89
 
     if (versaoSistema = '1.0.0.89') then
     begin
-      {SQLQuery1.SQL.Clear;
-      SQLQuery1.SQL.Add('select * from RDB$RELATION_CONSTRAINTS ' +
-        ' where rdb$relation_name = ' + QuotedStr('COMPRA_COTACAO') +
-        '   and RDB$CONSTRAINT_NAME = ' + QuotedStr('INTEG_402'));
-      SQLQuery1.Open;
 
-      if (not SQLQuery1.IsEmpty) then
-      begin
-        executaSql('ALTER TABLE COMPRA_COTACAO DROP CONSTRAINT INTEG_402');
-      end;}
-
-      //executaSql('ALTER TRIGGER GERA_PEDIDO INACTIVE;');
-
-      {SQLQuery1.SQL.Clear;
-      SQLQuery1.SQL.Add('select * from RDB$RELATION_CONSTRAINTS ' +
-        ' where rdb$relation_name = ' + QuotedStr('COMPRA_COTACAO') +
-        '   and RDB$CONSTRAINT_NAME = ' + QuotedStr('PK_COMPRA_COTACAO_1'));
-      SQLQuery1.Open;
-
-      if (SQLQuery1.IsEmpty) then
-      begin
-        executaSql('alter table COMPRA_COTACAO add constraint PK_COMPRA_COTACAO_1 ' +
-          'primary key (COTACAO_CODIGO, COTACAO_FORNEC, COTACAO_ITEM)');
-      end;}
       mudaVersao('1.0.0.90');
     end; // Fim Atualizacao Versao 1.0.0.90
 
@@ -1060,8 +1037,7 @@ begin
       CriaGenerator('GEN_OS');
       executaScript('estoqueccustoent.sql');
       mudaVersao('1.0.0.93');
-      {executaSql('INSERT INTO NATUREZAOPERACAO (CODNATUREZA, DESCNATUREZA, GERATITULO, TIPOTITULO, TIPOMOVIMENTO) VALUES (' +
-      '6, ' + QuotedStr('Expediaoo') + ', 1, 0, 6)'); }
+
 	    DeletaTrigger('ESTOQUECCUSTOENT');
     end; // Fim Atualizacao Versao 1.0.0.93
 
@@ -1200,17 +1176,7 @@ begin
     begin
       // comentei 19/09/2016
       {
-      try
-        executaSql('UPDATE OS_DET set CODPRODUTO = 390 WHERE CODPRODUTO = 0');
-        executaSql(UpperCase('alter table OS_DET ' +
-          'add constraint FK_OS_DET_PROD ' +
-          'foreign key (CODPRODUTO) ' +
-          'references PRODUTOS (CODPRODUTO) ' +
-          'on update NO ACTION ' +
-          'on delete NO ACTION'));
-      except
 
-      end;}
       mudaVersao('1.0.0.99');
     end;// Fim Atualizacao Versao 1.0.0.98
 
@@ -2106,7 +2072,7 @@ begin
 
     if (versaoSistema = '3.0.0.4') then
     begin
-      insereouatualizaScript('spEstoqueFiltro.sql', '3.0.0.4', StrToDate('01/09/2014'));    
+      insereouatualizaScript('spEstoqueFiltro.sql', '3.0.0.4', StrToDate('01/09/2014'));
       insereouatualizaScript('view_venda.sql', '3.0.0.4', StrToDate('01/09/2014'));
       insereouatualizaScript('view_estoquelote.sql', '3.0.0.4', StrToDate('01/09/2014'));
       insereouatualizaScript('estoque_view_custo.sql', '3.0.0.4', StrToDate('01/11/2014'));
@@ -2233,37 +2199,25 @@ begin
     begin
       try
         EXECUTADDL('NOTAFISCAL', 'NFE_FINNFe', 'VARCHAR(20)'); // fnNormal, fnComplementar, fnAjuste, fnDevolucao
-        { 1=NF-e normal;
-          2=NF-e complementar;
-          3=NF-e de ajuste;
-          4=Devolução de mercadoria.
-        }
+
         EXECUTADDL('NOTAFISCAL', 'NFE_MODELO', 'VARCHAR(10)'); // TpcnModeloDF = (moNFe, moNFCe);
         EXECUTADDL('NOTAFISCAL', 'NFE_TIPO', 'VARCHAR(15)'); // tnEntrada ou tnSaida;
         EXECUTADDL('NOTAFISCAL', 'NFE_VERSAO', 'VARCHAR(10)'); // TpcnVersaoDF = (ve200, ve300, ve310);
         EXECUTADDL('NOTAFISCAL', 'NFE_DESTOPERACAO', 'VARCHAR(20)');
         //TpcnDestinoOperacao = (doInterna, doInterestadual, doExterior);
         EXECUTADDL('NOTAFISCAL', 'NFE_FORMATODANFE', 'VARCHAR(20)');
-        {[tiSemGeracao, tiRetrato, tiPaisagem, tiSimplificado, tiNFCe, tiMsgEletronica, tiNFCeA4]);
+
           0=Sem geração de DANFE;
           1=DANFE normal, Retrato;
           2=DANFE normal, Paisagem;
           3=DANFE Simplificado;
           4=DANFE NFC-e;
-          5=DANFE NFC-e em mensagem eletrônica.}
+          5=DANFE NFC-e em mensagem eletrônica.
         EXECUTADDL('NOTAFISCAL', 'NFE_TIPOEMISSAO', 'VARCHAR(15)');
         //TpcnTipoEmissao = (teNormal, teContingencia, teSCAN, teDPEC, teFSDA, teSVCAN, teSVCRS, teSVCSP, teOffLine);
         EXECUTADDL('NOTAFISCAL', 'NFE_INDFINAL', 'VARCHAR(20)'); // TpcnConsumidorFinal = (cfNao, cfConsumidorFinal); 0=Normal; 1=Consumidor final;
         EXECUTADDL('NOTAFISCAL', 'NFE_INDPRES', 'VARCHAR(20)'); // TpcnPresencaComprador = (pcNao, pcPresencial, pcInternet, pcTeleatendimento, pcEntregaDomicilio, pcOutros);
-        { 0=Não se aplica (por exemplo, para a Nota Fiscal
-          complementar ou de ajuste);
-          1=Operação presencial;
-          2=Operação não presencial, pela Internet;
-          3=Operação não presencial, Teleatendimento;
-          4=NFC-e em operação com entrega em domicílio;
-          9=Operação não presencial, outros.
-          Nota: Para a NFC-e, somente são aceitas as opções 1 e 4.
-        }
+
 
       except
       end;
@@ -2530,136 +2484,131 @@ begin
       mudaVersao('4.4.1.0');
     end;
 
-    if (versaoSistema = '4.4.1.0') then
-    begin
-      dm.sqlsisAdimin.StartTransaction(TD);
-      try
-        dm.sqlsisAdimin.ExecuteDirect('CREATE TABLE SPEDICMS( DT_INI DATE NOT NULL PRIMARY KEY)');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD DT_FIM DATE');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
 
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD IND_MOV_DIFAL CHAR(1)');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_SLD_CRED_ANT_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_TOT_DEBITOS_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_OUT_DEB_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_TOT_DEB_FCP DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_TOT_CREDITOS_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_TOT_CRED_FCP DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_OUT_CRED_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_SLD_DEV_ANT_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_DEDUCOES_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD VL_SLD_CRED_TRANSPORTAR DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE SPEDICMS ADD DEB_ESP_DIFAL DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
 
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE PRODUTOS ADD CPRODANP VARCHAR(20)');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE PRODUTOS ADD PMIXGN DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE PRODUTOS ADD VALIQPROD DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
 
       dm.sqlsisAdimin.StartTransaction(TD);
       try
         dm.sqlsisAdimin.ExecuteDirect('ALTER TABLE MOVIMENTODETALHE ADD UN_CONV DOUBLE PRECISION');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD); ;
       end;
 
       EXECUTADDL('CLASSIFICACAOFISCALNCM', 'REDBASEPIS', 'DOUBLE PRECISION');
@@ -2706,7 +2655,7 @@ begin
       mudaVersao('4.6.0.10');
     end;
     // coloquei isso para o sistema rodar atualizacoes
-    mudaVersao('4.6.0.10');    
+    //mudaVersao('4.6.0.10');
 
     if (versaoSistema = '4.6.0.10') then
     begin
@@ -2720,7 +2669,7 @@ begin
       AtualizandoScript('4.6.0.11');
       EXECUTADDL('EMPRESA', 'GIAF1', 'CHAR(1)');
       EXECUTADDL('EMPRESA', 'GIAF3', 'CHAR(1)');
-      EXECUTADDL('EMPRESA', 'GIAF4', 'CHAR(1)');      
+      EXECUTADDL('EMPRESA', 'GIAF4', 'CHAR(1)');
       mudaVersao('4.6.0.12');
     end;
     if (versaoSistema = '4.6.0.12') then
@@ -2731,8 +2680,9 @@ begin
       EXECUTADDL('PRODUTOS', 'PGNI', 'DOUBLE PRECISION');
       EXECUTADDL('PRODUTOS', 'VPART', 'DOUBLE PRECISION');
       mudaVersao('4.6.0.40');
+      mudaVersao('4.6.0.46');
     end;
-    mudaVersao('4.6.0.46');
+
 
     if (versaoSistema = '4.6.0.46') then
     begin
@@ -2755,28 +2705,98 @@ begin
            ', BAIXADO                CHAR( 1 )' +
            ', N_BOLETO               VARCHAR( 30 )' +
            ', NOMECLIENTE            VARCHAR( 60 ))');
-        dm.sqlsisAdimin.Commit(TD); {on success, commit the changes};
+        dm.sqlsisAdimin.Commit(TD);
       except
-        dm.sqlsisAdimin.Rollback(TD); {on failure, undo the changes};
+        dm.sqlsisAdimin.Rollback(TD);
       end;
+      mudaVersao('4.6.0.47');
     end;
-    mudaVersao('4.6.0.47');
+
 
     if (versaoSistema = '4.6.0.47') then
     begin
       AtualizandoScript('4.6.0.47');
       EXECUTADDL('NOTAFISCAL', 'INTERM_CNPJ', 'VARCHAR(24)');
       EXECUTADDL('NOTAFISCAL', 'INTERM_PERFIL', 'VARCHAR(40)');
+      mudaVersao('4.6.0.48');
     end;
-    mudaVersao('4.6.0.48');
+
     if (versaoSistema = '4.6.0.48') then
     begin
       AtualizandoScript('4.6.0.48');
       EXECUTADDL('UCTABUSERSLOGGED ', 'CODEMPRESA', 'INTEGER');
       EXECUTADDL('UCTABUSERSLOGGED ', 'TIPONOTA', 'INTEGER');
       EXECUTADDL('UCTABUSERSLOGGED ', 'NOMEEMPRESA', 'VARCHAR(80)');
+      mudaVersao('4.6.0.49');
     end;
-    mudaVersao('4.6.0.49');
+    }
+   end;
+
+    if (versaoSistema = '4.6.0.49') then
+    begin
+      AtualizandoScript('4.6.0.49');
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','CST_IBS_CBS','CHAR(3)');
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','CCLASSTRIB','CHAR(6)');
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','P_IBS','DOUBLE PRECISION');
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','P_CBS','DOUBLE PRECISION');
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','REDUCAO_IBS','DOUBLE PRECISION');
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','REDUCAO_CBS','DOUBLE PRECISION');
+
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','CST_IBS_CBS','CHAR(3)');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','CCLASSTRIB','CHAR(6)');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','P_IBS','DOUBLE PRECISION');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','P_CBS','DOUBLE PRECISION');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','REDUCAO_IBS','DOUBLE PRECISION');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','REDUCAO_CBS','DOUBLE PRECISION');
+
+      EXECUTADDL('ESTADO_ICMS','CST_IBS_CBS','CHAR(3)');
+      EXECUTADDL('ESTADO_ICMS','CCLASSTRIB','CHAR(6)');
+      EXECUTADDL('ESTADO_ICMS','P_IBS','DOUBLE PRECISION');
+      EXECUTADDL('ESTADO_ICMS','P_CBS','DOUBLE PRECISION');
+      EXECUTADDL('ESTADO_ICMS','REDUCAO_IBS','DOUBLE PRECISION');
+      EXECUTADDL('ESTADO_ICMS','REDUCAO_CBS','DOUBLE PRECISION');
+
+      EXECUTADDL('MOVIMENTODETALHE','CST_IBS_CBS','CHAR(3)');
+      EXECUTADDL('MOVIMENTODETALHE','CCLASSTRIB','CHAR(6)');
+      EXECUTADDL('MOVIMENTODETALHE','P_IBS','DOUBLE PRECISION');
+      EXECUTADDL('MOVIMENTODETALHE','P_CBS','DOUBLE PRECISION');
+      EXECUTADDL('MOVIMENTODETALHE','REDUCAO_IBS','DOUBLE PRECISION');
+      EXECUTADDL('MOVIMENTODETALHE','REDUCAO_CBS','DOUBLE PRECISION');
+
+      EXECUTADDL('EMPRESA','CST_IBS_CBS','CHAR(3)');
+      EXECUTADDL('EMPRESA','CCLASSTRIB','CHAR(6)');
+      EXECUTADDL('EMPRESA','P_IBS','DOUBLE PRECISION');
+      EXECUTADDL('EMPRESA','P_CBS','DOUBLE PRECISION');
+      EXECUTADDL('EMPRESA','REDUCAO_IBS','DOUBLE PRECISION');
+      EXECUTADDL('EMPRESA','REDUCAO_CBS','DOUBLE PRECISION');
+
+      insereouatualizaScript('trg_calcula_icms_st.sql', '4.6.0.50', StrToDate('01/12/2025'));
+      ExecutaScript('trg_calcula_icms_st.sql');
+      mudaVersao('4.6.0.112');
+    end;
+
+    if (versaoSistema = '4.6.0.50') then
+    begin
+      mudaVersao('4.6.0.112');
+    end;
+
+    if (versaoSistema = '4.6.0.112') then
+    begin
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','CBENEF','CHAR(10)');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','CBENEF','CHAR(10)');
+      EXECUTADDL('ESTADO_ICMS','CBENEF','CHAR(10)');
+      EXECUTADDL('MOVIMENTODETALHE','CBENEF','CHAR(10)');
+      EXECUTADDL('EMPRESA','CBENEF','CHAR(10)');
+    end;
+
+
+    if (versaoSistema = '4.6.0.112') then
+    begin
+         dm.sqlsisAdimin.StartTransaction(TD);
+        dm.sqlsisAdimin.ExecuteDirect('alter TABLE DECLARACAOIMPORTACAO alter column DI_NUMDI  type  VARCHAR(20)');
+        dm.sqlsisAdimin.Commit(TD);
+
+      end;
 
     //try
     //  IniAtualiza := TIniFile.Create(ExtractFilePath(Application.ExeName) + 'atualiza.ini');
@@ -2784,7 +2804,7 @@ begin
     //finally
     //  IniAtualiza.Free;
     //end;
-  end; // Fim Atualizacao
+  //end; // Fim Atualizacao
 end;
 
 function TfAtualizaSistema.VersaoAtual: String;

@@ -389,5 +389,89 @@ object fTributosInfo: TfTributosInfo
         TabOrder = 0
       end
     end
+    object TabSheet7: TTabSheet
+      Caption = 'CST IBS CBS'
+      ImageIndex = 6
+      object Memo7: TMemo
+        Left = 16
+        Top = 8
+        Width = 777
+        Height = 425
+        Lines.Strings = (
+          
+            'O C'#243'digo de Situa'#231#227'o Tribut'#225'ria (CST) na reforma tribut'#225'ria '#233' um' +
+            ' campo obrigat'#243'rio nas notas fiscais que indica como o produto/s' +
+            'ervi'#231'o '#233' tributado pelos novos '
+          
+            'impostos (IBS e CBS). Ele define o regime (tributa'#231#227'o integral, ' +
+            'al'#237'quota reduzida, isen'#231#227'o ou n'#227'o incid'#234'ncia) e '#233' complementado ' +
+            'pelo cClassTrib (Classifica'#231#227'o '
+          'Tribut'#225'ria) a partir de 2026.')
+        TabOrder = 0
+      end
+    end
+    object TabSheet8: TTabSheet
+      Caption = 'CCASTRIB'
+      ImageIndex = 7
+      object Memo8: TMemo
+        Left = 0
+        Top = 0
+        Width = 819
+        Height = 508
+        Align = alClient
+        Lines.Strings = (
+          
+            'O cClassTrib (C'#243'digo de Classifica'#231#227'o Tribut'#225'ria) '#233' um novo camp' +
+            'o obrigat'#243'rio na Nota Fiscal Eletr'#244'nica (NF-e) a partir da Refor' +
+            'ma Tribut'#225'ria de 2026, projetado para '
+          
+            'detalhar o enquadramento fiscal de produtos e servi'#231'os sob o IBS' +
+            ' e CBS. Ele padroniza al'#237'quotas (reduzidas, isentas, monof'#225'sicas' +
+            ') e identifica o dispositivo legal da LC n'#186' '
+          '214/2025.')
+        TabOrder = 0
+      end
+    end
+    object TabSheet9: TTabSheet
+      Caption = 'cBENEF'
+      ImageIndex = 8
+      object Memo9: TMemo
+        Left = 8
+        Top = 0
+        Width = 745
+        Height = 425
+        Lines.Strings = (
+          
+            'O cBenef (C'#243'digo de Benef'#237'cio Fiscal) '#233' um campo obrigat'#243'rio na ' +
+            'Nota Fiscal Eletr'#244'nica (NF-e/NFC-e) que identifica qual benef'#237'ci' +
+            'o fiscal de ICMS (isen'#231#227'o, '
+          
+            'redu'#231#227'o de base, diferimento) est'#225' sendo aplicado em uma opera'#231#227 +
+            'o. Ele '#233' uma sequ'#234'ncia de 8 d'#237'gitos que informa ao Fisco estadua' +
+            'l a base legal da '
+          'redu'#231#227'o do imposto, evitando rejei'#231#245'es.'
+          ''
+          'Pontos importantes sobre o cBenef:'
+          ''
+          
+            'Finalidade: Facilitar a fiscaliza'#231#227'o digital e o cruzamento de i' +
+            'nforma'#231#245'es tribut'#225'rias pelo Fisco.'
+          
+            'Obrigat'#243'rio: A exig'#234'ncia varia por estado (como SP, SC, RS, GO, ' +
+            'DF, RJ, ES), com prazos espec'#237'ficos de obrigatoriedade para evit' +
+            'ar rejei'#231#227'o autom'#225'tica.'
+          
+            'Quando usar: Em notas com isen'#231#227'o, redu'#231#227'o de base de c'#225'lculo, d' +
+            'iferimento, suspens'#227'o ou n'#227'o incid'#234'ncia de ICMS.'
+          
+            'Estrutura: Geralmente formado por 8 d'#237'gitos (UF + Finalidade + B' +
+            'enef'#237'cio + Sequ'#234'ncia).'
+          
+            'Simples Nacional: Empresas optantes pelo Simples Nacional est'#227'o,' +
+            ' em geral, dispensadas dessa obrigatoriedade, dependendo da legi' +
+            'sla'#231#227'o estadual.')
+        TabOrder = 0
+      end
+    end
   end
 end

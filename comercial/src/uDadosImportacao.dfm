@@ -1,6 +1,6 @@
 object fDadosImportacao: TfDadosImportacao
-  Left = 0
-  Top = 108
+  Left = 156
+  Top = 66
   Width = 1024
   Height = 600
   Color = clBtnFace
@@ -435,11 +435,6 @@ object fDadosImportacao: TfDadosImportacao
       FieldName = 'DI_CODDI'
       Required = True
     end
-    object cdsDIDI_NUMDI: TStringField
-      FieldName = 'DI_NUMDI'
-      Required = True
-      Size = 10
-    end
     object cdsDIDI_DATA: TDateField
       FieldName = 'DI_DATA'
     end
@@ -464,6 +459,10 @@ object fDadosImportacao: TfDadosImportacao
     end
     object cdsDICODMOVIMENTO: TIntegerField
       FieldName = 'CODMOVIMENTO'
+    end
+    object cdsDIDI_NUMDI: TStringField
+      FieldName = 'DI_NUMDI'
+      Required = True
     end
   end
   object dspDI: TDataSetProvider
@@ -588,11 +587,6 @@ object fDadosImportacao: TfDadosImportacao
       FieldName = 'DI_CODDI'
       Required = True
     end
-    object sdsDIDI_NUMDI: TStringField
-      FieldName = 'DI_NUMDI'
-      Required = True
-      Size = 10
-    end
     object sdsDIDI_DATA: TDateField
       FieldName = 'DI_DATA'
     end
@@ -617,6 +611,10 @@ object fDadosImportacao: TfDadosImportacao
     end
     object sdsDICODMOVIMENTO: TIntegerField
       FieldName = 'CODMOVIMENTO'
+    end
+    object sdsDIDI_NUMDI: TStringField
+      FieldName = 'DI_NUMDI'
+      Required = True
     end
   end
 end

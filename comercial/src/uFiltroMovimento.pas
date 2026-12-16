@@ -144,6 +144,11 @@ type
     lblNumReg: TLabel;
     lblValorTotal: TLabel;
     sqTotalFMov: TSQLQuery;
+    sds_cnsCONTROLE: TStringField;
+    cds_cnsCONTROLE: TStringField;
+    MaskEdit2: TMaskEdit;
+    btnMaskedit2: TBitBtn;
+    Label11: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure DBGrid1TitleClick(Column: TColumn);
@@ -172,6 +177,7 @@ type
     procedure AlterarDataEntrega1Click(Sender: TObject);
     procedure btnFecharPainelClick(Sender: TObject);
     procedure btnDataEntregaLimpaClick(Sender: TObject);
+    procedure btnMaskedit2Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -444,7 +450,7 @@ begin
       sql_buscaLimite := 'select ';
     end;
     cds_cns.CommandText:= sql_buscaLimite + ' mov.CODCLIENTE, mov.CODMOVIMENTO, mov.CODPEDIDO,' +
-      ' mov.CODNATUREZA, mov.DATAMOVIMENTO, mov.STATUS, ' +
+      ' mov.CODNATUREZA, mov.DATAMOVIMENTO, mov.STATUS,mov.CONTROLE, ' +
       ' SUM(COALESCE(movd.QUANTIDADE,0) * COALESCE(movd.VLR_BASE,0)) as PRECO, ' +
       ' cli.NOMECLIENTE, mov.NFE, ' +
       ' nat.DESCNATUREZA, mov.CODFORNECEDOR, ' + QuotedStr('Fornecedor') +
@@ -715,6 +721,13 @@ begin
      end;
     end;
   end;
+
+     if (maskedit2.Text <> '   -    ') then
+    begin
+      sqlTexto := sqlTexto + ' and mov.CONTROLE = ' +  QuotedStr(maskedit2.Text);;
+    end;
+
+
   if ((cbSat.Visible = True) and (cbSat.Checked)) then
   begin
     if (sqlTexto = '') then
@@ -734,7 +747,7 @@ begin
   end;
   sqTotalFMov.SQL.Add(sqlTexto);
   sqlTexto := sqlTexto + ' group by mov.CODMOVIMENTO, mov.CODCLIENTE, mov.CODNATUREZA, ' +
-      'mov.DATAMOVIMENTO, mov.STATUS, cli.NOMECLIENTE, nat.DESCNATUREZA, ' +
+      'mov.DATAMOVIMENTO, mov.STATUS, cli.NOMECLIENTE, nat.DESCNATUREZA,mov.CONTROLE, ' +
       'mov.CODFORNECEDOR, NOMEFORNECEDOR, ven.NOTAFISCAL, ven.SERIE, ' +
       'ven.VALOR, ven.DATAVENDA, mov.NFE, mov.CODPEDIDO, cli.BLOQUEIO, mov.DATA_ENTREGA , MOV.HIST_MOV  ';
 
@@ -881,6 +894,7 @@ begin
     meDta1.Text := dm.cds_parametroD1.AsString;
     meDta2.Text := dm.cds_parametroD2.AsString;
   end;
+  MaskEdit2.Clear;
   btnProcurar.Click;
 end;
 
@@ -983,6 +997,11 @@ end;
 procedure TfFiltroMovimento.btnDataEntregaLimpaClick(Sender: TObject);
 begin
   edDataEntrega.Clear;
+end;
+
+procedure TfFiltroMovimento.btnMaskedit2Click(Sender: TObject);
+begin
+MaskEdit2.Clear;
 end;
 
 end.

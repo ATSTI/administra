@@ -1,7 +1,7 @@
 object fDetalheNF: TfDetalheNF
-  Left = 397
-  Top = 102
-  Width = 671
+  Left = 372
+  Top = 21
+  Width = 727
   Height = 610
   Caption = 'Detalhe Produtos'
   Color = clBtnFace
@@ -675,8 +675,8 @@ object fDetalheNF: TfDetalheNF
       Caption = 'ICMS Substit.'
     end
     object Label16: TLabel
-      Left = 425
-      Top = 18
+      Left = 353
+      Top = 66
       Width = 37
       Height = 13
       Caption = 'B.C. ST'
@@ -707,6 +707,55 @@ object fDetalheNF: TfDetalheNF
       Width = 66
       Height = 13
       Caption = 'ICMS ST Ret.'
+    end
+    object Label60: TLabel
+      Left = 464
+      Top = 2
+      Width = 87
+      Height = 13
+      Caption = 'Reforma Tributaria'
+    end
+    object Label61: TLabel
+      Left = 437
+      Top = 15
+      Width = 65
+      Height = 13
+      Caption = 'CST IBS CBS'
+    end
+    object Label62: TLabel
+      Left = 521
+      Top = 15
+      Width = 53
+      Height = 13
+      Caption = 'CCASTRIB'
+    end
+    object Label63: TLabel
+      Left = 446
+      Top = 49
+      Width = 28
+      Height = 13
+      Caption = '% IBS'
+    end
+    object Label64: TLabel
+      Left = 526
+      Top = 49
+      Width = 32
+      Height = 13
+      Caption = '% CBS'
+    end
+    object Label65: TLabel
+      Left = 445
+      Top = 84
+      Width = 54
+      Height = 13
+      Caption = '% Red. IBS'
+    end
+    object Label66: TLabel
+      Left = 520
+      Top = 84
+      Width = 58
+      Height = 13
+      Caption = '% Red. CBS'
     end
     object DBEdit1: TDBEdit
       Left = 170
@@ -769,8 +818,8 @@ object fDetalheNF: TfDetalheNF
       OnChange = abproc
     end
     object DBEdit16: TDBEdit
-      Left = 423
-      Top = 33
+      Left = 343
+      Top = 81
       Width = 75
       Height = 21
       DataField = 'ICMS_SUBSTD'
@@ -811,11 +860,71 @@ object fDetalheNF: TfDetalheNF
       TabOrder = 6
       OnChange = abproc
     end
+    object DBEdit59: TDBEdit
+      Left = 444
+      Top = 29
+      Width = 54
+      Height = 21
+      DataField = 'CST_IBS_CBS'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 10
+      OnChange = abproc
+    end
+    object DBEdit60: TDBEdit
+      Left = 523
+      Top = 28
+      Width = 54
+      Height = 21
+      DataField = 'CCLASSTRIB'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 11
+      OnChange = abproc
+    end
+    object DBEdit61: TDBEdit
+      Left = 444
+      Top = 63
+      Width = 54
+      Height = 21
+      DataField = 'P_IBS'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 12
+      OnChange = abproc
+    end
+    object DBEdit62: TDBEdit
+      Left = 522
+      Top = 62
+      Width = 54
+      Height = 21
+      DataField = 'P_CBS'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 13
+      OnChange = abproc
+    end
+    object DBEdit63: TDBEdit
+      Left = 445
+      Top = 97
+      Width = 54
+      Height = 21
+      DataField = 'REDUCAO_IBS'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 14
+      OnChange = abproc
+    end
+    object DBEdit64: TDBEdit
+      Left = 523
+      Top = 97
+      Width = 54
+      Height = 21
+      DataField = 'REDUCAO_CBS'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 15
+      OnChange = abproc
+    end
   end
   object GroupBox2: TGroupBox
     Left = 2
     Top = 230
-    Width = 623
+    Width = 715
     Height = 59
     Caption = 'IPI'
     Color = 16776176
@@ -962,7 +1071,7 @@ object fDetalheNF: TfDetalheNF
   object GroupBox3: TGroupBox
     Left = 2
     Top = 290
-    Width = 623
+    Width = 715
     Height = 59
     Caption = 'PIS/COFINS/II'
     Color = 16776176
@@ -1108,7 +1217,7 @@ object fDetalheNF: TfDetalheNF
   object GroupBox4: TGroupBox
     Left = 2
     Top = 350
-    Width = 623
+    Width = 716
     Height = 150
     Caption = 'DIFAL'
     Color = 16776176
@@ -1300,7 +1409,7 @@ object fDetalheNF: TfDetalheNF
       ParentFont = False
     end
     object Label56: TLabel
-      Left = 362
+      Left = 433
       Top = 98
       Width = 82
       Height = 13
@@ -1313,7 +1422,7 @@ object fDetalheNF: TfDetalheNF
       ParentFont = False
     end
     object Label57: TLabel
-      Left = 451
+      Left = 522
       Top = 97
       Width = 73
       Height = 13
@@ -1326,7 +1435,7 @@ object fDetalheNF: TfDetalheNF
       ParentFont = False
     end
     object Label58: TLabel
-      Left = 535
+      Left = 606
       Top = 97
       Width = 60
       Height = 13
@@ -1479,7 +1588,7 @@ object fDetalheNF: TfDetalheNF
       OnChange = abproc
     end
     object DBEdit54: TDBEdit
-      Left = 363
+      Left = 434
       Top = 111
       Width = 75
       Height = 21
@@ -1489,7 +1598,7 @@ object fDetalheNF: TfDetalheNF
       OnChange = abproc
     end
     object DBEdit55: TDBEdit
-      Left = 447
+      Left = 518
       Top = 111
       Width = 80
       Height = 21
@@ -1499,13 +1608,33 @@ object fDetalheNF: TfDetalheNF
       OnChange = abproc
     end
     object DBEdit56: TDBEdit
-      Left = 532
+      Left = 603
       Top = 111
       Width = 80
       Height = 21
       DataField = 'V_FCPST'
       DataSource = DMNF.DtSrc1
       TabOrder = 16
+      OnChange = abproc
+    end
+  end
+  object GroupBox5: TGroupBox
+    Left = 627
+    Top = 110
+    Width = 89
+    Height = 121
+    Caption = 'cBENEF'
+    Color = 16776176
+    ParentColor = False
+    TabOrder = 26
+    object DBEdit81: TDBEdit
+      Left = 3
+      Top = 15
+      Width = 80
+      Height = 21
+      DataField = 'CBENEF'
+      DataSource = DMNF.DtSrc1
+      TabOrder = 0
       OnChange = abproc
     end
   end

@@ -784,7 +784,8 @@ begin
   end
   else
   begin
-    cds_cliCNPJ.EditMask := '00.000.000/0000-00;1;_';
+    //cds_cliCNPJ.EditMask := '00.000.000/0000-00;1;_';
+    cds_cliCNPJ.EditMask := 'AA.AAA.AAA/AAAA-00;1;_';
     cds_cliTIPOFIRMA.AsInteger := 1;
   end;
   dbeCNPJ.Enabled:=True;
@@ -1251,13 +1252,13 @@ begin
  parente := 0;
  if ((PageControl1.ActivePage = TabSheet1) or (PageControl1.ActivePage = TabInternet)) then
  begin
-    if (cds_cliSUFRAMA.Size > 0) then
+    { if (cds_cliSUFRAMA.Size > 0) then
       if not ValidarISUF then
       begin
         MessageDlg('Código SUFRAMA inválido.', mtWarning, [mbOK], 0);
         Exit;
       end;
-
+    }
     if DtSrc.DataSet.State in [dsInsert] then
     begin
       if (cdsLocate.Locate('NOMECLIENTE', DBEdit2.Text ,[loCaseInsensitive])) then
@@ -1623,6 +1624,67 @@ begin
 end;
 
 procedure TfClienteCadastro.dbeCNPJExit(Sender: TObject);
+var
+  str_doc: string;
+  i: Integer;
+  ch: Char;
+begin
+  // Se o campo estiver vazio/com máscara em branco, vai para o CheckBox
+  if (Trim(dbeCNPJ.Text) = '') or
+     (dbeCNPJ.Text = '   .   .   -  ') or 
+     (dbeCNPJ.Text = '  .   .   /    -  ') then
+  begin
+    CheckBox1.SetFocus;
+    Exit;
+  end;
+
+  inherited;
+
+  if not cds_cliTIPOFIRMA.IsNull then
+  begin
+    str_doc := '';
+
+    // --- OPÇÃO 0: CPF (Pessoa Física - apenas números) ---
+    if DBRadioGroup1.ItemIndex = 0 then
+    begin
+      for i := 1 to Length(cds_cliCNPJ.AsString) do
+      begin
+        ch := cds_cliCNPJ.AsString[i];
+        if ch in ['0'..'9'] then
+          str_doc := str_doc + ch;
+      end;
+
+      if (Length(str_doc) <> 11) or (cpf(str_doc) = False) then
+      begin
+        MessageDlg('CPF Inválido!', mtWarning, [mbOk], 0);
+        dbeCNPJ.SetFocus;
+        Exit;
+      end;
+    end;
+
+    // --- OPÇÃO 1: CNPJ (Pessoa Jurídica - Alfanumérico) ---
+    if DBRadioGroup1.ItemIndex = 1 then
+    begin
+      for i := 1 to Length(cds_cliCNPJ.AsString) do
+      begin
+        ch := cds_cliCNPJ.AsString[i];
+        if ch in ['0'..'9', 'A'..'Z', 'a'..'z'] then
+          str_doc := str_doc + UpCase(ch);
+      end;
+
+      if (Length(str_doc) <> 14) or (cgc(str_doc) = False) then
+      begin
+        MessageDlg('C.N.P.J. Inválido!', mtWarning, [mbOk], 0);
+        dbeCNPJ.SetFocus;
+        Exit;
+      end;
+    end;
+  end;
+
+
+{
+
+procedure TfClienteCadastro.dbeCNPJExit(Sender: TObject);
  Var str_cpf: String;
 begin
 
@@ -1658,9 +1720,54 @@ begin
     end;
   end;
  end;
-
+}
 end;
+function TfClienteCadastro.cgc(num: string): boolean;
+var
+  v: array[1..12] of Integer;
+  i, d1, d2: Integer;
+  digitado, calculado: string;
 
+  // Função auxiliar para obter o valor do caractere conforme regra da Receita
+  function ValorChar(C: Char): Integer;
+  begin
+    C := UpCase(C);
+    // Para '0'..'9', Ord(C)-48 resulta no próprio número (0..9)
+    // Para 'A'..'Z', Ord(C)-48 resulta no valor ASCII correspondente (ex: 'A' -> 65-48 = 17)
+    Result := Ord(C) - 48;
+  end;
+
+begin
+  Result := False;
+
+  // Garante que a string recebida possui exatamente 14 caracteres
+  if Length(num) <> 14 then Exit;
+
+  // Preenche o array com o valor numérico/ASCII dos 12 primeiros caracteres
+  for i := 1 to 12 do
+  begin
+    v[i] := ValorChar(num[i]);
+  end;
+
+  // Cálculo do 1º Dígito Verificador (D1)
+  d1 := v[12]*2 + v[11]*3 + v[10]*4 + v[9]*5 + v[8]*6 + v[7]*7 +
+        v[6]*8  + v[5]*9  + v[4]*2  + v[3]*3 + v[2]*4 + v[1]*5;
+  d1 := 11 - (d1 mod 11);
+  if d1 >= 10 then d1 := 0;
+
+  // Cálculo do 2º Dígito Verificador (D2)
+  d2 := d1*2   + v[12]*3 + v[11]*4 + v[10]*5 + v[9]*6 + v[8]*7 +
+        v[7]*8 + v[6]*9  + v[5]*2  + v[4]*3  + v[3]*4 + v[2]*5 + v[1]*6;
+  d2 := 11 - (d2 mod 11);
+  if d2 >= 10 then d2 := 0;
+
+  // Comparação dos dígitos verificadores calculados com os digitados
+  calculado := IntToStr(d1) + IntToStr(d2);
+  digitado  := num[13] + num[14];
+
+  Result := (calculado = digitado);
+end;
+{
 function TfClienteCadastro.cgc(num: string): boolean;
 var
 n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12: integer;
@@ -1692,6 +1799,8 @@ begin
     else
     cgc:=false;
   end;
+}
+
 //*****************************************************************************
 
 function TfClienteCadastro.cpf(num: string): boolean;

@@ -13,7 +13,6 @@ type
     dspDI: TDataSetProvider;
     cdsDI: TClientDataSet;
     cdsDIDI_CODDI: TIntegerField;
-    cdsDIDI_NUMDI: TStringField;
     cdsDIDI_DATA: TDateField;
     cdsDIDI_LOCALDESEMB: TStringField;
     cdsDIDI_UFDESEMB: TStringField;
@@ -22,7 +21,6 @@ type
     cdsDINOMEFORNECEDOR: TStringField;
     sdsDI: TSQLDataSet;
     sdsDIDI_CODDI: TIntegerField;
-    sdsDIDI_NUMDI: TStringField;
     sdsDIDI_DATA: TDateField;
     sdsDIDI_LOCALDESEMB: TStringField;
     sdsDIDI_UFDESEMB: TStringField;
@@ -49,6 +47,8 @@ type
     sdsDICODMOVIMENTO: TIntegerField;
     cdsDINOTASERIE: TStringField;
     cdsDICODMOVIMENTO: TIntegerField;
+    sdsDIDI_NUMDI: TStringField;
+    cdsDIDI_NUMDI: TStringField;
     procedure btnGravarClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure Button1Click(Sender: TObject);

@@ -26,14 +26,12 @@ type
     BitBtn3: TBitBtn;
     BitBtn4: TBitBtn;
     sdsDIDI_CODDI: TIntegerField;
-    sdsDIDI_NUMDI: TStringField;
     sdsDIDI_DATA: TDateField;
     sdsDIDI_LOCALDESEMB: TStringField;
     sdsDIDI_UFDESEMB: TStringField;
     sdsDIDI_DATADESEMB: TDateField;
     sdsDIDI_CODEXPORTADOR: TStringField;
     cdsDIDI_CODDI: TIntegerField;
-    cdsDIDI_NUMDI: TStringField;
     cdsDIDI_DATA: TDateField;
     cdsDIDI_LOCALDESEMB: TStringField;
     cdsDIDI_UFDESEMB: TStringField;
@@ -64,6 +62,8 @@ type
     sdsDICODMOVIMENTO: TIntegerField;
     cdsDINOTASERIE: TStringField;
     cdsDICODMOVIMENTO: TIntegerField;
+    sdsDIDI_NUMDI: TStringField;
+    cdsDIDI_NUMDI: TStringField;
     procedure BitBtn1Click(Sender: TObject);
     procedure DBGrid1DblClick(Sender: TObject);
     procedure btnSairClick(Sender: TObject);

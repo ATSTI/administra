@@ -262,7 +262,7 @@ begin
   forma.Add('14-CRÉDITO EM CONTA');
   forma.Add('15-CHEQUE DE TERCEIROS');
   forma.Add('16-VALE');
-  forma.Add('17-OUTROS');
+  forma.Add('17-PIX');
   forma.Add('18-VISA CRÉDITO');
   forma.Add('19-VISA DÉBITO');
   forma.Add('20-MASTER CRÉDITO');
@@ -352,7 +352,7 @@ begin
   if (forma = '16-VALE') then
      result := 'G';
 
-  if (forma = '17-OUTROS') then
+  if (forma = '17-PIX') then   // manoel mudei para PIX 11092026
      result := 'H';
 
   if (forma = '18-VISA CRÉDITO') then
@@ -433,10 +433,10 @@ begin
   if (forma = 'G') then
      result := 15;
 
-  if (forma = 'H') then
+  if (forma = 'I') then
      result := 16;
 
-  if (forma = 'I') then
+  if (forma = 'H') then
      result := 17;
 
   if (forma = 'J') then

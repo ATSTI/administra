@@ -1,7 +1,7 @@
 inherited fEstado: TfEstado
-  Left = 237
-  Top = 21
-  Width = 980
+  Left = 73
+  Top = -9
+  Width = 1243
   Height = 640
   BorderIcons = [biSystemMenu, biMaximize]
   Caption = 'Classifica'#231#227'o Fiscal por Estado'
@@ -11,7 +11,7 @@ inherited fEstado: TfEstado
   PixelsPerInch = 96
   TextHeight = 16
   object Label18: TLabel [0]
-    Left = 225
+    Left = 290
     Top = 57
     Width = 29
     Height = 16
@@ -30,36 +30,36 @@ inherited fEstado: TfEstado
   end
   inherited MMJPanel1: TMMJPanel
     Top = 559
-    Width = 972
+    Width = 1235
     inherited btnIncluir: TBitBtn [0]
-      Left = 383
+      Left = 500
       Anchors = [akTop, akBottom]
     end
     inherited btnGravar: TBitBtn [1]
-      Left = 383
+      Left = 500
       Anchors = [akTop, akBottom]
     end
     inherited btnCancelar: TBitBtn
-      Left = 527
+      Left = 684
       Anchors = [akTop, akBottom]
     end
     inherited btnExcluir: TBitBtn
-      Left = 527
+      Left = 684
       Anchors = [akTop, akBottom]
     end
     inherited btnProcurar: TBitBtn
-      Left = 237
+      Left = 315
       Anchors = [akTop, akBottom]
       Caption = 'CFOP'
       OnClick = btnProcurarClick
     end
     inherited btnSair: TBitBtn
-      Left = 673
+      Left = 869
       Anchors = [akTop, akBottom]
     end
   end
   inherited MMJPanel2: TMMJPanel
-    Width = 972
+    Width = 1235
     Height = 177
     Font.Charset = ANSI_CHARSET
     Font.Color = clWhite
@@ -90,7 +90,7 @@ inherited fEstado: TfEstado
       Transparent = True
     end
     object Label3: TLabel
-      Left = 9
+      Left = 12
       Top = 43
       Width = 39
       Height = 16
@@ -105,7 +105,7 @@ inherited fEstado: TfEstado
       Transparent = True
     end
     object Label4: TLabel
-      Left = 80
+      Left = 82
       Top = 44
       Width = 20
       Height = 16
@@ -123,7 +123,7 @@ inherited fEstado: TfEstado
       Transparent = True
     end
     object Label5: TLabel
-      Left = 114
+      Left = 113
       Top = 43
       Width = 76
       Height = 16
@@ -151,7 +151,7 @@ inherited fEstado: TfEstado
       Transparent = True
     end
     object DBEdit1: TDBEdit
-      Left = 7
+      Left = 9
       Top = 61
       Width = 66
       Height = 24
@@ -171,7 +171,7 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object DBEdit2: TDBEdit
-      Left = 77
+      Left = 79
       Top = 61
       Width = 28
       Height = 24
@@ -191,8 +191,8 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object CheckBox1: TCheckBox
-      Left = 257
-      Top = 61
+      Left = 260
+      Top = 67
       Width = 142
       Height = 13
       Anchors = [akTop]
@@ -209,7 +209,7 @@ inherited fEstado: TfEstado
       OnClick = CheckBox1Click
     end
     object DBLookupComboBox3: TDBLookupComboBox
-      Left = 110
+      Left = 111
       Top = 61
       Width = 144
       Height = 24
@@ -230,93 +230,6 @@ inherited fEstado: TfEstado
       TabOrder = 3
       OnKeyPress = FormKeyPress
     end
-    object dxButton11: TdxButton
-      Left = 911
-      Top = 3
-      Width = 56
-      Height = 41
-      Hint = 'Chat-Suporte'
-      About = 'Design eXperience. '#169' 2002 M. Hoffmann'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -11
-      Font.Name = 'MS Sans Serif'
-      Font.Style = []
-      ParentFont = False
-      ParentShowHint = False
-      PopupMenu = PopupMenu1
-      ShowHint = True
-      Version = '1.0.2e'
-      OnClick = dxButton11Click
-      Glyph.Data = {
-        36080000424D3608000000000000360400002800000020000000200000000100
-        0800000000000004000000000000000000000001000000000000000000000C0B
-        0B0029272700FEFBFB00F6F4F400FEFDFD00F2F1F100EAE9E900E4DDDB00FDFA
-        F900FCF7F500F4EFED00CB957C00E8C8B900C4AEA400F5E0D700EDDCD400D7C7
-        C000F4E5DE00F6E7E000E8DBD500DAD1CD00FAF1ED00BC562300CA5F2900BC58
-        2700CA602B00C05C2900BD5A2800CB602C00CD632D00CB622D00C35E2B00BF5C
-        2B00BB5B2A00CD642F00CB622E00BE5D2C00CB643000CA633000C05E2D00CD65
-        3100C7633000C3602F00D0673300CC653200CC663300CB663300CA653300C663
-        3200C5633200C2613100CE683500CC673400CA653400CA663400C8653300C764
-        3300CD683500C9653400C8663400D56D3800D26B3700CE693600CD683600D06B
-        3800CE6A3700CB683600BE613300D26C3900CF6B3900C7673700D36E3B00D26D
-        3B00D16C3A00D26E3C00C96A3A00C6693900C2663800DF764100D8723F00D571
-        3E00CF6E3E00E0774400D8744100DA764400E47C4800DF794600DC784600CC71
-        4300E27E4C00C46E4300E8835000F0895500EC865300D2774A00F6915D00C674
-        4B00C0704800FA946100D37D5200EC926500C47B5600DB8B6300D4876100BE7A
-        5800C8815E00F19C7300DB916C00CC876600E6A17E00CD907100DFA08100D098
-        7C00E6AA8C00BB8C7500DDA68B00DCA88F00D1A18900E7B49A00D5AB9600C69F
-        8C00E6BBA600DCB8A600C5AA9D00FADBCB00201C1A00544A4500352F2C005C52
-        4D00F8DFD300DCC7BD00D1BDB300EEDBD200F4E2D900EADAD200C6BAB400F7E9
-        E200F6E8E100F8ECE600EDE3DE00F8EEE900F5EDE900FCF6F300FEFAF800EBE7
-        E500ECEAE900C7C5C400FFA36F00FEA37300FEAC7D00FBC9AE00E9C1AC008173
-        6B008B7C7400B9A69C00A2928900D4C0B500DFCABF00B6A59C00E9D5CA00E7D3
-        C800F2DDD200F0DCD100EFDBD000F2DED300F1DDD200ECD9CE00F1DED300BBAC
-        A400F3E0D600F2DFD500F3E2D900F5E5DC00F5E6DE00F3E5DD00E5D8D100F7EA
-        E300F6EBE500F4E9E300C9C2BE00F7B38900FFE3D200B2A1970083777000E1CD
-        C100C9B7AC00746A6400F5E4DA00605B5800F7ECE500FEF6F100F6F1EE00FFB5
-        8100BCB9B700FFBB8700FCF8F500FEBF8D00FFC99700FDF5EE00FFEAD6000000
-        0000F3F2F100FFD7AB00FFD19C00FFE9C700FFF6E800FFE8B600FFF6C300FFFB
-        D100FFFDE500FFFEED00FFFFFD00F6F6F500F4F4F300EDEDEC00FCFFFF00EFF2
-        F200EFF1F100F6F7F700F4F5F500F7FBFC00F6FAFB00F0F4F500E4EAEC00FAFD
-        FE00E8EBEC00EEF3F500F5FCFF00F5F9FB00F1F5F700F6F8F900ECEEEF00F1F6
-        F900EDF0F200DFE2E400F7F9FB00EDEFF100F5F6F700F3F4F500F2F3F400F1F2
-        F300F0F1F200F9F9FA00FFFFFF00F1F1F100777777006C6C6C00555555004444
-        44003C3C3C0036363600161616000202020000000000FFFFFF00B4B4B4B4B4B4
-        B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
-        B4B4B4B4B80201FEFEFEFEFEFDFCFAB4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
-        B4B4B8B8BAA1A3A3A3A3A3A49E9F02FD02B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
-        B4BBA0AAB30BD6EFF1F1F1068EAFA4BA80FDF7B4B4B4B4B4B4B4B4B4B4B4B4B4
-        9DABC0EFF1E8EBEBE2EDEDEAEAD9CAB3A49AFEFAB4B4B4B4B4B4B4B4B4B4B4A1
-        B2DCF2EA080E736966666F78B907EAF204AC9BFEFAB4B4B4B4B4B4B4B4B4A7C0
-        EFDF917862221C446A611719446D83EADADC129BFEF7B4B4B4B4B4B4B49DC0DC
-        DFB06A1C212B4E7CE88E68202819447607DAEEAC9AFDB4B4B4B4B4B49D8ADBE9
-        B95B1C3331246993F3F40D2A3132281C6F92F1DBA67FFCB4B4B4B4B4A8F3DC14
-        5B1B32382F2962C2F4E4752430382A331971EDF08E8301B4B4B4B49D8DE7F56D
-        1B393B35352E266D0D7543262E2E30312B257BE6EEAB81FCB4B4B4A4F3DE982B
-        31373535352E2D1E1A18242E2E2E2F3039286191DC8E83FDB4B49DADF3D66D20
-        37403A352E2D370C989864242E2E35353632217BE5D5A47EF6B4A58DE110473C
-        40403A2E2E2D4788F4F46C182E2E35352F381B6DF5ECAB99F9B4A6C4D87A2A40
-        41342E2E2E2D380ED8F472182E2E2E353A352B618CECAEB7FBB4A305F4753046
-        41342E2E2E2E2373E0F416671A2E2E353A40384D87DDB3A9FBB4A3D4F470344B
-        4A3F2E2E2E2E294D9BE9F416671A2E353F3F374CA7E1B20EFBB4A305F4724551
-        483F2E2E2E2E2E234D0EDEF416681F353F46404C85D8BEA9FAB4A303F4775055
-        5141352E2E2E2E2E234D84D8F40F52294149425912F4B1A9F8B4A28FF47D575A
-        5548341E1D1A262E2E1E6191F4D46C2349513F688FF4AD9CF6B4AA8BF490655C
-        5A50526F757A641F2E2E27B9F4F4772C51543E72F4D4A381B4B41586F4F4975D
-        5D565FB4E9F49818241D598CF4E1743D58585582F409A7F9B4B4B4A609F4BF95
-        63605679E6F405775F640DD8F4D76C4F5A5372F4F48AB7B4B4B4B49D13F4F4B6
-        9494636793E1F4F48FC4F4F4DD9E5C5E5C65C7F403A4BDB4B4B4B4B4A609F4F4
-        CDC1C1946E15E3E5DDDDDDE9876B606363B6F4F4899BB4B4B4B4B4B49DAAF4F4
-        F4C8CCC6C3B5988311119E9896949496C8F4F40AA0C2B4B4B4B4B4B4B49D13F4
-        F4F4D3CDCFCBCCC6C5C5C5C3C3C5CB90F4F405A3A9B4B4B4B4B4B4B4B4B49D13
-        F4F4F4F4D3D2D1D0CFCFCFCFCDCEF4F4F409A388B4B4B4B4B4B4B4B4B4B4B49D
-        AA0AF4F4F4F4F4D4D4D4D4D4F4F4F4F48DA49DB4B4B4B4B4B4B4B4B4B4B4B4B4
-        9DA6AEC4F4F4F4F4F4F4F4F4F40316ABA1B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
-        B4B49DA5AA8A160903030A8DADA4A7B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
-        B4B4B4B415BCABA6A6A6A8AA9DB4B4B4B4B4B4B4B4B4B4B4B4B4}
-      TabOrder = 4
-    end
     object GroupBox2: TGroupBox
       Left = 629
       Top = 48
@@ -329,7 +242,7 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 5
+      TabOrder = 4
       DesignSize = (
         113
         121)
@@ -450,8 +363,8 @@ inherited fEstado: TfEstado
     object GroupBox3: TGroupBox
       Left = 742
       Top = 48
-      Width = 113
-      Height = 121
+      Width = 115
+      Height = 73
       Caption = 'PIS'
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
@@ -459,10 +372,10 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 6
+      TabOrder = 5
       DesignSize = (
-        113
-        121)
+        115
+        73)
       object Label16: TLabel
         Left = 6
         Top = 17
@@ -499,7 +412,7 @@ inherited fEstado: TfEstado
         Transparent = True
       end
       object DBEdit13: TDBEdit
-        Left = 44
+        Left = 45
         Top = 17
         Width = 53
         Height = 24
@@ -519,7 +432,7 @@ inherited fEstado: TfEstado
         OnKeyPress = FormKeyPress
       end
       object DBEdit10: TDBEdit
-        Left = 44
+        Left = 45
         Top = 46
         Width = 53
         Height = 24
@@ -542,8 +455,8 @@ inherited fEstado: TfEstado
     object GroupBox4: TGroupBox
       Left = 855
       Top = 48
-      Width = 113
-      Height = 121
+      Width = 114
+      Height = 73
       Caption = 'COFINS'
       Font.Charset = ANSI_CHARSET
       Font.Color = clBlack
@@ -551,10 +464,10 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 7
+      TabOrder = 6
       DesignSize = (
-        113
-        121)
+        114
+        73)
       object Label17: TLabel
         Left = 5
         Top = 17
@@ -591,7 +504,7 @@ inherited fEstado: TfEstado
         Transparent = True
       end
       object DBEdit14: TDBEdit
-        Left = 46
+        Left = 47
         Top = 17
         Width = 53
         Height = 24
@@ -611,7 +524,7 @@ inherited fEstado: TfEstado
         OnKeyPress = FormKeyPress
       end
       object DBEdit11: TDBEdit
-        Left = 47
+        Left = 48
         Top = 49
         Width = 51
         Height = 24
@@ -643,7 +556,7 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 8
+      TabOrder = 7
       DesignSize = (
         113
         121)
@@ -773,7 +686,7 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 9
+      TabOrder = 8
       DesignSize = (
         113
         121)
@@ -898,7 +811,7 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 10
+      TabOrder = 9
       DesignSize = (
         113
         43)
@@ -975,7 +888,7 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 11
+      TabOrder = 10
       DesignSize = (
         113
         45)
@@ -1035,7 +948,7 @@ inherited fEstado: TfEstado
       Font.Name = 'Cooper Blk BT'
       Font.Style = []
       ParentFont = False
-      TabOrder = 12
+      TabOrder = 11
       DesignSize = (
         284
         81)
@@ -1196,11 +1109,268 @@ inherited fEstado: TfEstado
         TabOrder = 3
       end
     end
+    object GroupBox10: TGroupBox
+      Left = 968
+      Top = 48
+      Width = 257
+      Height = 121
+      Caption = 'REFORMA TRIBUTARIA '
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Cooper Blk BT'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 12
+      DesignSize = (
+        257
+        121)
+      object Label26: TLabel
+        Left = 9
+        Top = 23
+        Width = 25
+        Height = 14
+        Hint = 'CST do IBS CBS'
+        Caption = 'CST'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWhite
+        Font.Height = -11
+        Font.Name = 'Cooper Blk BT'
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object Label27: TLabel
+        Left = 109
+        Top = 23
+        Width = 74
+        Height = 14
+        Hint = 'C'#243'digo de Classifica'#231#227'o Tribut'#225'ria (cClassTrib)'
+        Caption = 'CCASSTRIB'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -11
+        Font.Name = 'Cooper Blk BT'
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object Label28: TLabel
+        Left = 8
+        Top = 56
+        Width = 41
+        Height = 16
+        Caption = '% IBS'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Cooper Blk BT'
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = False
+      end
+      object Label29: TLabel
+        Left = 134
+        Top = 56
+        Width = 45
+        Height = 16
+        Caption = '% CBS'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Cooper Blk BT'
+        Font.Style = []
+        ParentFont = False
+      end
+      object Label30: TLabel
+        Left = 4
+        Top = 91
+        Width = 53
+        Height = 14
+        Caption = 'RED. IBS'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWhite
+        Font.Height = -11
+        Font.Name = 'Cooper Blk BT'
+        Font.Style = []
+        ParentFont = False
+      end
+      object Label31: TLabel
+        Left = 125
+        Top = 93
+        Width = 57
+        Height = 14
+        Caption = 'RED. CBS'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWhite
+        Font.Height = -11
+        Font.Name = 'Cooper Blk BT'
+        Font.Style = []
+        ParentFont = False
+      end
+      object DBEdit24: TDBEdit
+        Left = 59
+        Top = 19
+        Width = 43
+        Height = 24
+        Anchors = [akTop]
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        CharCase = ecUpperCase
+        DataField = 'CST_IBS_CBS'
+        DataSource = DtSrc
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnKeyPress = FormKeyPress
+      end
+      object DBEdit25: TDBEdit
+        Left = 187
+        Top = 18
+        Width = 60
+        Height = 24
+        Anchors = [akTop]
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        CharCase = ecUpperCase
+        DataField = 'CCLASSTRIB'
+        DataSource = DtSrc
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnKeyPress = FormKeyPress
+      end
+      object DBEdit26: TDBEdit
+        Left = 58
+        Top = 51
+        Width = 43
+        Height = 24
+        Hint = 'C'#243'digo de Enquadramento Legal do IPI'
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        DataField = 'P_IBS'
+        DataSource = DtSrc
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Microsoft Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+      end
+      object DBEdit27: TDBEdit
+        Left = 187
+        Top = 52
+        Width = 60
+        Height = 24
+        Anchors = [akTop]
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        CharCase = ecUpperCase
+        DataField = 'P_CBS'
+        DataSource = DtSrc
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 3
+        OnKeyPress = FormKeyPress
+      end
+      object DBEdit28: TDBEdit
+        Left = 59
+        Top = 88
+        Width = 43
+        Height = 24
+        Anchors = [akTop]
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        CharCase = ecUpperCase
+        DataField = 'REDUCAO_IBS'
+        DataSource = DtSrc
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 4
+        OnKeyPress = FormKeyPress
+      end
+      object DBEdit29: TDBEdit
+        Left = 186
+        Top = 88
+        Width = 60
+        Height = 24
+        Hint = 'C'#243'digo de Enquadramento Legal do IPI'
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        DataField = 'REDUCAO_CBS'
+        DataSource = DtSrc
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Microsoft Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 5
+      end
+    end
+    object GroupBox11: TGroupBox
+      Left = 745
+      Top = 121
+      Width = 219
+      Height = 47
+      Caption = 'cBENEF'
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Cooper Blk BT'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 13
+      object DBEdit30: TDBEdit
+        Left = 71
+        Top = 15
+        Width = 138
+        Height = 24
+        Hint = 'C'#243'digo de benef'#237'cios fiscais'
+        BevelKind = bkFlat
+        BorderStyle = bsNone
+        DataField = 'CBENEF'
+        DataSource = DtSrc
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Microsoft Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+      end
+    end
   end
   object DBGrid1: TDBGrid [3]
     Left = 0
     Top = 326
-    Width = 972
+    Width = 1235
     Height = 233
     Align = alClient
     DataSource = DtSrc
@@ -1361,12 +1531,47 @@ inherited fEstado: TfEstado
         Title.Caption = 'Dados Adicionais 6'
         Width = 700
         Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CST_IBS_CBS'
+        Title.Caption = 'CST IBS CBS'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CCLASSTRIB'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'P_IBS'
+        Title.Caption = '% IBS'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'P_CBS'
+        Title.Caption = '% CBS'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'REDUCAO_IBS'
+        Title.Caption = '% RED. IBS'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'REDUCAO_CBS'
+        Title.Caption = '% RED CBS'
+        Visible = True
       end>
   end
   object GroupBox1: TGroupBox [4]
     Left = 0
     Top = 177
-    Width = 972
+    Width = 1235
     Height = 149
     Align = alTop
     Caption = 'Dados Adicionais'
@@ -1378,10 +1583,10 @@ inherited fEstado: TfEstado
     ParentFont = False
     TabOrder = 3
     DesignSize = (
-      972
+      1235
       149)
     object DBEdit15: TDBEdit
-      Left = 155
+      Left = 282
       Top = 13
       Width = 627
       Height = 21
@@ -1401,7 +1606,7 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object DBEdit16: TDBEdit
-      Left = 155
+      Left = 282
       Top = 33
       Width = 627
       Height = 21
@@ -1421,7 +1626,7 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object DBEdit17: TDBEdit
-      Left = 155
+      Left = 282
       Top = 55
       Width = 627
       Height = 21
@@ -1441,7 +1646,7 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object DBEdit18: TDBEdit
-      Left = 155
+      Left = 282
       Top = 77
       Width = 627
       Height = 22
@@ -1461,7 +1666,7 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object DBEdit19: TDBEdit
-      Left = 155
+      Left = 282
       Top = 100
       Width = 627
       Height = 22
@@ -1481,7 +1686,7 @@ inherited fEstado: TfEstado
       OnKeyPress = FormKeyPress
     end
     object DBEdit20: TDBEdit
-      Left = 155
+      Left = 282
       Top = 123
       Width = 627
       Height = 22
@@ -1499,6 +1704,94 @@ inherited fEstado: TfEstado
       ParentFont = False
       TabOrder = 5
       OnKeyPress = FormKeyPress
+    end
+    object dxButton11: TdxButton
+      Left = 1031
+      Top = 51
+      Width = 90
+      Height = 41
+      Hint = 'Tributos e Informa'#231#245'es '
+      About = 'Design eXperience. '#169' 2002 M. Hoffmann'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      ParentShowHint = False
+      PopupMenu = PopupMenu1
+      ShowHint = True
+      Version = '1.0.2e'
+      OnClick = dxButton11Click
+      Caption = 'Dicas'
+      Glyph.Data = {
+        36080000424D3608000000000000360400002800000020000000200000000100
+        0800000000000004000000000000000000000001000000000000000000000C0B
+        0B0029272700FEFBFB00F6F4F400FEFDFD00F2F1F100EAE9E900E4DDDB00FDFA
+        F900FCF7F500F4EFED00CB957C00E8C8B900C4AEA400F5E0D700EDDCD400D7C7
+        C000F4E5DE00F6E7E000E8DBD500DAD1CD00FAF1ED00BC562300CA5F2900BC58
+        2700CA602B00C05C2900BD5A2800CB602C00CD632D00CB622D00C35E2B00BF5C
+        2B00BB5B2A00CD642F00CB622E00BE5D2C00CB643000CA633000C05E2D00CD65
+        3100C7633000C3602F00D0673300CC653200CC663300CB663300CA653300C663
+        3200C5633200C2613100CE683500CC673400CA653400CA663400C8653300C764
+        3300CD683500C9653400C8663400D56D3800D26B3700CE693600CD683600D06B
+        3800CE6A3700CB683600BE613300D26C3900CF6B3900C7673700D36E3B00D26D
+        3B00D16C3A00D26E3C00C96A3A00C6693900C2663800DF764100D8723F00D571
+        3E00CF6E3E00E0774400D8744100DA764400E47C4800DF794600DC784600CC71
+        4300E27E4C00C46E4300E8835000F0895500EC865300D2774A00F6915D00C674
+        4B00C0704800FA946100D37D5200EC926500C47B5600DB8B6300D4876100BE7A
+        5800C8815E00F19C7300DB916C00CC876600E6A17E00CD907100DFA08100D098
+        7C00E6AA8C00BB8C7500DDA68B00DCA88F00D1A18900E7B49A00D5AB9600C69F
+        8C00E6BBA600DCB8A600C5AA9D00FADBCB00201C1A00544A4500352F2C005C52
+        4D00F8DFD300DCC7BD00D1BDB300EEDBD200F4E2D900EADAD200C6BAB400F7E9
+        E200F6E8E100F8ECE600EDE3DE00F8EEE900F5EDE900FCF6F300FEFAF800EBE7
+        E500ECEAE900C7C5C400FFA36F00FEA37300FEAC7D00FBC9AE00E9C1AC008173
+        6B008B7C7400B9A69C00A2928900D4C0B500DFCABF00B6A59C00E9D5CA00E7D3
+        C800F2DDD200F0DCD100EFDBD000F2DED300F1DDD200ECD9CE00F1DED300BBAC
+        A400F3E0D600F2DFD500F3E2D900F5E5DC00F5E6DE00F3E5DD00E5D8D100F7EA
+        E300F6EBE500F4E9E300C9C2BE00F7B38900FFE3D200B2A1970083777000E1CD
+        C100C9B7AC00746A6400F5E4DA00605B5800F7ECE500FEF6F100F6F1EE00FFB5
+        8100BCB9B700FFBB8700FCF8F500FEBF8D00FFC99700FDF5EE00FFEAD6000000
+        0000F3F2F100FFD7AB00FFD19C00FFE9C700FFF6E800FFE8B600FFF6C300FFFB
+        D100FFFDE500FFFEED00FFFFFD00F6F6F500F4F4F300EDEDEC00FCFFFF00EFF2
+        F200EFF1F100F6F7F700F4F5F500F7FBFC00F6FAFB00F0F4F500E4EAEC00FAFD
+        FE00E8EBEC00EEF3F500F5FCFF00F5F9FB00F1F5F700F6F8F900ECEEEF00F1F6
+        F900EDF0F200DFE2E400F7F9FB00EDEFF100F5F6F700F3F4F500F2F3F400F1F2
+        F300F0F1F200F9F9FA00FFFFFF00F1F1F100777777006C6C6C00555555004444
+        44003C3C3C0036363600161616000202020000000000FFFFFF00B4B4B4B4B4B4
+        B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
+        B4B4B4B4B80201FEFEFEFEFEFDFCFAB4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
+        B4B4B8B8BAA1A3A3A3A3A3A49E9F02FD02B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
+        B4BBA0AAB30BD6EFF1F1F1068EAFA4BA80FDF7B4B4B4B4B4B4B4B4B4B4B4B4B4
+        9DABC0EFF1E8EBEBE2EDEDEAEAD9CAB3A49AFEFAB4B4B4B4B4B4B4B4B4B4B4A1
+        B2DCF2EA080E736966666F78B907EAF204AC9BFEFAB4B4B4B4B4B4B4B4B4A7C0
+        EFDF917862221C446A611719446D83EADADC129BFEF7B4B4B4B4B4B4B49DC0DC
+        DFB06A1C212B4E7CE88E68202819447607DAEEAC9AFDB4B4B4B4B4B49D8ADBE9
+        B95B1C3331246993F3F40D2A3132281C6F92F1DBA67FFCB4B4B4B4B4A8F3DC14
+        5B1B32382F2962C2F4E4752430382A331971EDF08E8301B4B4B4B49D8DE7F56D
+        1B393B35352E266D0D7543262E2E30312B257BE6EEAB81FCB4B4B4A4F3DE982B
+        31373535352E2D1E1A18242E2E2E2F3039286191DC8E83FDB4B49DADF3D66D20
+        37403A352E2D370C989864242E2E35353632217BE5D5A47EF6B4A58DE110473C
+        40403A2E2E2D4788F4F46C182E2E35352F381B6DF5ECAB99F9B4A6C4D87A2A40
+        41342E2E2E2D380ED8F472182E2E2E353A352B618CECAEB7FBB4A305F4753046
+        41342E2E2E2E2373E0F416671A2E2E353A40384D87DDB3A9FBB4A3D4F470344B
+        4A3F2E2E2E2E294D9BE9F416671A2E353F3F374CA7E1B20EFBB4A305F4724551
+        483F2E2E2E2E2E234D0EDEF416681F353F46404C85D8BEA9FAB4A303F4775055
+        5141352E2E2E2E2E234D84D8F40F52294149425912F4B1A9F8B4A28FF47D575A
+        5548341E1D1A262E2E1E6191F4D46C2349513F688FF4AD9CF6B4AA8BF490655C
+        5A50526F757A641F2E2E27B9F4F4772C51543E72F4D4A381B4B41586F4F4975D
+        5D565FB4E9F49818241D598CF4E1743D58585582F409A7F9B4B4B4A609F4BF95
+        63605679E6F405775F640DD8F4D76C4F5A5372F4F48AB7B4B4B4B49D13F4F4B6
+        9494636793E1F4F48FC4F4F4DD9E5C5E5C65C7F403A4BDB4B4B4B4B4A609F4F4
+        CDC1C1946E15E3E5DDDDDDE9876B606363B6F4F4899BB4B4B4B4B4B49DAAF4F4
+        F4C8CCC6C3B5988311119E9896949496C8F4F40AA0C2B4B4B4B4B4B4B49D13F4
+        F4F4D3CDCFCBCCC6C5C5C5C3C3C5CB90F4F405A3A9B4B4B4B4B4B4B4B4B49D13
+        F4F4F4F4D3D2D1D0CFCFCFCFCDCEF4F4F409A388B4B4B4B4B4B4B4B4B4B4B49D
+        AA0AF4F4F4F4F4D4D4D4D4D4F4F4F4F48DA49DB4B4B4B4B4B4B4B4B4B4B4B4B4
+        9DA6AEC4F4F4F4F4F4F4F4F4F40316ABA1B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
+        B4B49DA5AA8A160903030A8DADA4A7B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4
+        B4B4B4B415BCABA6A6A6A8AA9DB4B4B4B4B4B4B4B4B4B4B4B4B4}
+      TabOrder = 6
     end
   end
   object panelAjuda: TPanel [5]
@@ -1550,9 +1843,12 @@ inherited fEstado: TfEstado
       'DEST   '#13#10'        , esta.PFCPUFDEST '#13#10'        , esta.PICMSUFDEST ' +
       #13#10'        , esta.PICMSINTER '#13#10'        , esta.PICMSINTERPART  '#13#10' ' +
       '       , esta.VFCPUFDEST '#13#10'        , esta.VICMSUFDEST '#13#10'        ' +
-      ', esta.VICMSUFREMET '#13#10'        , esta.CST_IPI_CENQ '#13#10'FROM ESTADO_' +
-      'ICMS esta '#13#10'left outer join CFOP cfo on cfo.CFCOD = esta.CFOP '#13#10 +
-      'order by esta.CFOP'
+      ', esta.VICMSUFREMET '#13#10'        , esta.CST_IPI_CENQ '#13#10'        , es' +
+      'ta.CST_IBS_CBS'#13#10'        , esta.CCLASSTRIB'#13#10'        , esta.P_IBS'#13 +
+      #10'        , esta.P_CBS'#13#10'        , esta.REDUCAO_IBS'#13#10'        , est' +
+      'a.REDUCAO_CBS '#13#10'        , esta.CBENEF '#13#10#13#10'FROM ESTADO_ICMS esta ' +
+      #13#10'left outer join CFOP cfo on cfo.CFCOD = esta.CFOP '#13#10'order by e' +
+      'sta.CFOP'
     MaxBlobSize = -1
     Params = <>
     SQLConnection = DM.sqlsisAdimin
@@ -1692,6 +1988,31 @@ inherited fEstado: TfEstado
       FieldName = 'CST_IPI_CENQ'
       FixedChar = True
       Size = 3
+    end
+    object sdsCST_IBS_CBS: TStringField
+      FieldName = 'CST_IBS_CBS'
+      Size = 3
+    end
+    object sdsCCLASSTRIB: TStringField
+      FieldName = 'CCLASSTRIB'
+      Size = 6
+    end
+    object sdsP_IBS: TFloatField
+      FieldName = 'P_IBS'
+    end
+    object sdsP_CBS: TFloatField
+      FieldName = 'P_CBS'
+    end
+    object sdsREDUCAO_IBS: TFloatField
+      FieldName = 'REDUCAO_IBS'
+    end
+    object sdsREDUCAO_CBS: TFloatField
+      FieldName = 'REDUCAO_CBS'
+    end
+    object sdsCBENEF: TStringField
+      FieldName = 'CBENEF'
+      FixedChar = True
+      Size = 10
     end
   end
   object dsp: TDataSetProvider
@@ -1842,6 +2163,31 @@ inherited fEstado: TfEstado
       FieldName = 'CST_IPI_CENQ'
       FixedChar = True
       Size = 3
+    end
+    object cds_estadoCST_IBS_CBS: TStringField
+      FieldName = 'CST_IBS_CBS'
+      Size = 3
+    end
+    object cds_estadoCCLASSTRIB: TStringField
+      FieldName = 'CCLASSTRIB'
+      Size = 6
+    end
+    object cds_estadoP_IBS: TFloatField
+      FieldName = 'P_IBS'
+    end
+    object cds_estadoP_CBS: TFloatField
+      FieldName = 'P_CBS'
+    end
+    object cds_estadoREDUCAO_IBS: TFloatField
+      FieldName = 'REDUCAO_IBS'
+    end
+    object cds_estadoREDUCAO_CBS: TFloatField
+      FieldName = 'REDUCAO_CBS'
+    end
+    object cds_estadoCBENEF: TStringField
+      FieldName = 'CBENEF'
+      FixedChar = True
+      Size = 10
     end
   end
   object sdsTFiscal: TSQLDataSet
