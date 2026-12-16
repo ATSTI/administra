@@ -1206,7 +1206,7 @@ uses UDm, ACBrEPCBloco_0, ACBrEPCBloco_0_Class, Math, ACBrEFDBloco_E_Class,
 
 procedure TfNfeIcms.bloco1;
 begin
-  // Alimenta o componente com informações para gerar todos os registros do
+  // Alimenta o componente com informaï¿½ï¿½es para gerar todos os registros do
   // Bloco 1.
 
   with ACBrSPEDFiscal1.Bloco_1 do
@@ -1262,7 +1262,7 @@ var
   un_nova: String;
   prod_novo: String;
 begin
-  // Alimenta o componente com informações para gerar todos os registros do
+  // Alimenta o componente com informaï¿½ï¿½es para gerar todos os registros do
   // Bloco 0.
 
   cbConcomitante.Enabled := False ;
@@ -1280,7 +1280,20 @@ begin
     // Dados da Empresa
     with Registro0000New do
     begin
-      COD_VER          := vlVersao114;
+      COD_VER          := vlVersao119;
+      if (data_ini.Date < StrToDate('01/01/2026')) then
+      begin
+        COD_VER          := vlVersao118;
+      end;
+      if (data_ini.Date < StrToDate('01/01/2025')) then
+      begin
+        COD_VER          := vlVersao117;
+      end;
+      if (data_ini.Date < StrToDate('01/01/2024')) then
+      begin
+        COD_VER          := vlVersao116;
+      end;
+
       if (data_ini.Date < StrToDate('01/01/2023')) then
       begin
         COD_VER          := vlVersao115;
@@ -1516,11 +1529,11 @@ begin
 
          while (not sdsUnimed.Eof) do
          begin
-           // 0190 - Identificação das Unidades de Medida
+           // 0190 - Identificaï¿½ï¿½o das Unidades de Medida
            with Registro0190New do
            begin
              UNID  := Trim(sdsUnimed.Fields[0].AsString);
-             //if (Trim(sdsUnimed.Fields[0].AsString) = 'PÇ') then
+             //if (Trim(sdsUnimed.Fields[0].AsString) = 'Pï¿½') then
              //    UNID := 'PC';
              DESCR := Trim(sdsUnimed.Fields[1].AsString);
            end;
@@ -1556,7 +1569,7 @@ begin
 
          while (not sdsUnimed.Eof) do
          begin
-           // 0190 - Identificação das Unidades de Medida
+           // 0190 - Identificaï¿½ï¿½o das Unidades de Medida
            with Registro0190New do
            begin
              UNID  := Trim(sdsUnimed.Fields[0].AsString);
@@ -1600,11 +1613,11 @@ begin
 
          while (not sdsUnimed.Eof) do
          begin
-           // 0190 - Identificação das Unidades de Medida
+           // 0190 - Identificaï¿½ï¿½o das Unidades de Medida
            with Registro0190New do
            begin
              UNID  := Trim(sdsUnimed.Fields[0].AsString);
-             if (Trim(sdsUnimed.Fields[0].AsString) = 'PÇ') then
+             if (Trim(sdsUnimed.Fields[0].AsString) = 'Pï¿½') then
                  UNID := 'PC';
              DESCR := Trim(sdsUnimed.Fields[1].AsString);
            end;
@@ -1680,7 +1693,7 @@ begin
              //if (prod_novo <> IntToStr(cdsProdutoCODPRODUTO.AsInteger)) then
              //begin
              //   prod_novo := IntToStr(cdsProdutoCODPRODUTO.AsInteger);
-             // 0200 - Tabela de Identificação do Item (Produtos e Serviços)
+             // 0200 - Tabela de Identificaï¿½ï¿½o do Item (Produtos e Serviï¿½os)
              with Registro0200New do
              begin
                if (dm.mascaraProduto <> '') then
@@ -1692,21 +1705,21 @@ begin
                COD_BARRA    := '';
                UNID_INV     := Trim(cdsProdutoUN.AsString);
 
-               //if (Trim(cdsProdutoUN.AsString) = 'PÇ') then
+               //if (Trim(cdsProdutoUN.AsString) = 'Pï¿½') then
                //   UNID_INV     := 'PC';
 
-                {tiMercadoriaRevenda,    // 00 – Mercadoria para Revenda
-                 tiMateriaPrima,         // 01 – Matéria-Prima;
-                 tiEmbalagem,            // 02 – Embalagem;
-                 tiProdutoProcesso,      // 03 – Produto em Processo;
-                 tiProdutoAcabado,       // 04 – Produto Acabado;
-                 tiSubproduto,           // 05 – Subproduto;
-                 tiProdutoIntermediario, // 06 – Produto Intermediário;
-                 tiMaterialConsumo,      // 07 – Material de Uso e Consumo;
-                 tiAtivoImobilizado,     // 08 – Ativo Imobilizado;
-                 tiServicos,             // 09 – Serviços;
-                 tiOutrosInsumos,        // 10 – Outros Insumos;
-                 tiOutras                // 99 – Outras}
+                {tiMercadoriaRevenda,    // 00 ï¿½ Mercadoria para Revenda
+                 tiMateriaPrima,         // 01 ï¿½ Matï¿½ria-Prima;
+                 tiEmbalagem,            // 02 ï¿½ Embalagem;
+                 tiProdutoProcesso,      // 03 ï¿½ Produto em Processo;
+                 tiProdutoAcabado,       // 04 ï¿½ Produto Acabado;
+                 tiSubproduto,           // 05 ï¿½ Subproduto;
+                 tiProdutoIntermediario, // 06 ï¿½ Produto Intermediï¿½rio;
+                 tiMaterialConsumo,      // 07 ï¿½ Material de Uso e Consumo;
+                 tiAtivoImobilizado,     // 08 ï¿½ Ativo Imobilizado;
+                 tiServicos,             // 09 ï¿½ Serviï¿½os;
+                 tiOutrosInsumos,        // 10 ï¿½ Outros Insumos;
+                 tiOutras                // 99 ï¿½ Outras}
                TIPO_ITEM := tiOutras;
                if (cdsProduto.FieldByName('CLASS_FISCAL').AsString = '00') then
                   TIPO_ITEM    := tiMercadoriaRevenda;
@@ -1826,7 +1839,7 @@ begin
            cdsProduto.Open;
            While (not cdsProduto.Eof) do
            begin
-             // 0200 - Tabela de Identificação do Item (Produtos e Serviços)
+             // 0200 - Tabela de Identificaï¿½ï¿½o do Item (Produtos e Serviï¿½os)
              with Registro0200New do
              begin
                if (dm.mascaraProduto <> '') then
@@ -1866,7 +1879,7 @@ begin
            end;
          end;
 
-         // FILHO - REGISTRO 0500: PLANO DE CONTAS CONTÁBEIS  *****  PARA IMOBILIZADO *****
+         // FILHO - REGISTRO 0500: PLANO DE CONTAS CONTï¿½BEIS  *****  PARA IMOBILIZADO *****
         { with Registro0500New do
          begin
            DT_ALT := StrToDate('01/04/2011');
@@ -1926,7 +1939,7 @@ td2: Double;
 td3: Double;
 const serie_valida = ['1','2','3','4','5','6','7','8','9'];
 begin
-  // Alimenta o componente com informações para gerar todos os registros do
+  // Alimenta o componente com informaï¿½ï¿½es para gerar todos os registros do
   // Bloco C.
   NNotas := StrToInt64Def(edNotas.Text,1);
   BNotas := StrToInt64Def(edBufNotas.Text,1);
@@ -1967,14 +1980,14 @@ begin
           //Inserir Notas...
           //for INotas := 1 to NNotas do
           //begin
-          //C100 - Documento - Nota Fiscal (código 01), Nota Fiscal Avulsa (código 1B), Nota
-          // Fiscal de Produtor (código 04) e NF-e (código 55)
+          //C100 - Documento - Nota Fiscal (cï¿½digo 01), Nota Fiscal Avulsa (cï¿½digo 1B), Nota
+          // Fiscal de Produtor (cï¿½digo 04) e NF-e (cï¿½digo 55)
           if ((cdsCompraMODELO.AsString = '55') or (cdsCompraMODELO.AsString = '1')) then
           begin
           with RegistroC100New do
           begin
             IND_OPER      := tpEntradaAquisicao; // tpEntradaAquisicao, // 0 - Entrada
-            IND_EMIT      := edTerceiros;   // 0 - Emissão própria // 1 - Terceiro
+            IND_EMIT      := edTerceiros;   // 0 - Emissï¿½o prï¿½pria // 1 - Terceiro
 
             IND_FRT := tfNenhum;
             if (cdsCompraOPERACAO.AsString = '0') then
@@ -1983,7 +1996,7 @@ begin
             end
             else if (cdsCompraOPERACAO.AsString = '1') then
             begin
-              IND_FRT := tfPorContaDestinatario;  // 1 - Por conta do destinatário
+              IND_FRT := tfPorContaDestinatario;  // 1 - Por conta do destinatï¿½rio
             end
             else  if (cdsCompraOPERACAO.AsString = '2') then
             begin
@@ -1999,23 +2012,23 @@ begin
             end
             else if (cdsCompraOPERACAO.AsString = '9') then
             begin
-              IND_FRT := tfSemCobrancaFrete;      // 9 - Sem cobrança de frete
+              IND_FRT := tfSemCobrancaFrete;      // 9 - Sem cobranï¿½a de frete
             end;
 
             COD_PART      := FormatFloat('100000', cdsCompraCODFORNECEDOR.asInteger);
             if (Length(cdsCompraMODELO.AsString) = 1) then
               COD_MOD       := trim('0' + cdsCompraMODELO.AsString)
             else
-              COD_MOD       := '55'; //cdsCompraMODELO.AsString; //'55'; //COD_MOD	Código do modelo do documento fiscal, conforme a Tabela 4.1.1 (Código 02 – Nota Fiscal de Venda a Consumidor)	C	002*
+              COD_MOD       := '55'; //cdsCompraMODELO.AsString; //'55'; //COD_MOD	Cï¿½digo do modelo do documento fiscal, conforme a Tabela 4.1.1 (Cï¿½digo 02 ï¿½ Nota Fiscal de Venda a Consumidor)	C	002*
             if (cdsCompraSERIE.AsString = '1A') then
               COD_MOD       := '01';
             COD_SIT       := sdRegular;
             if (Length(cdsCompraSERIE.AsString) = 1) then
-              SER           := trim('00' + Trim(cdsCompraSERIE.AsString)) //04	SER	Série do documento fiscal	C	003	-
+              SER           := trim('00' + Trim(cdsCompraSERIE.AsString)) //04	SER	Sï¿½rie do documento fiscal	C	003	-
             else if (Length(cdsCompraSERIE.AsString) = 2) then
-              SER           := trim('0' + Trim(cdsCompraSERIE.AsString)) //04	SER	Série do documento fiscal	C	003	-
+              SER           := trim('0' + Trim(cdsCompraSERIE.AsString)) //04	SER	Sï¿½rie do documento fiscal	C	003	-
             else
-              SER           := Trim(cdsCompraSERIE.AsString); //04	SER	Série do documento fiscal	C	003	-
+              SER           := Trim(cdsCompraSERIE.AsString); //04	SER	Sï¿½rie do documento fiscal	C	003	-
             NUM_DOC       := IntToStr(cdsCompraNOTAFISCAL.AsInteger);
             CHV_NFE       := Trim(copy(cdsCompraCHAVENF.AsString,0,44));
             DT_DOC        := cdsCompraDATACOMPRA.AsDateTime;
@@ -2055,7 +2068,7 @@ begin
             IItens := 1;
             While not cdsCompraDet.Eof do
             begin
-              //c170 - Complemento de Documento – Itens do Documento (códigos 01, 1B, 04 e 55)
+              //c170 - Complemento de Documento ï¿½ Itens do Documento (cï¿½digos 01, 1B, 04 e 55)
               with RegistroC170New do   //Inicio Adicionar os Itens:
               begin
                 NUM_ITEM         := FormatFloat('000', IItens);
@@ -2069,7 +2082,7 @@ begin
                 QTD              := cdsCompraDetQUANTIDADE.AsFloat;
 
                 UNID  := Trim(cdsCompraDetUN.AsString);
-                if (Trim(cdsCompraDetUN.AsString) = 'PÇ') then
+                if (Trim(cdsCompraDetUN.AsString) = 'Pï¿½') then
                    UNID := 'PC';
                 //UNID             := Trim(cdsCompraDetUN.AsString);
 
@@ -2140,7 +2153,7 @@ begin
                 Application.ProcessMessages;
               end;
             end;}
-            // REGISTRO C190: REGISTRO ANALÍTICO DO DOCUMENTO (CÓDIGO 01, 1B, 04 E 55).
+            // REGISTRO C190: REGISTRO ANALï¿½TICO DO DOCUMENTO (Cï¿½DIGO 01, 1B, 04 E 55).
             if (cdsC190.Active) then
               cdsC190.Close;
             cdsC190.Params[0].AsInteger := cdsCompraCODMOVIMENTO.AsInteger;
@@ -2226,22 +2239,22 @@ begin
             else begin
               IND_OPER      := tpSaidaPrestacao; // 1-Saida
             end;
-            IND_EMIT      := edEmissaoPropria;   // 0 - Emissão própria // 1 - Terceiro
+            IND_EMIT      := edEmissaoPropria;   // 0 - Emissï¿½o prï¿½pria // 1 - Terceiro
             COD_PART      := FormatFloat('200000',cdsNFVendaCODCLIENTE.asInteger);
             if (Length(cdsNFVendaMODELO.AsString) = 1) then
               COD_MOD       := trim('0' + cdsNFVendaMODELO.AsString)
             else
-              COD_MOD       := cdsNFVendaMODELO.AsString; //COD_MOD	Código do modelo do documento fiscal, conforme a Tabela 4.1.1 (Código 02 – Nota Fiscal de Venda a Consumidor)	C	002*
+              COD_MOD       := cdsNFVendaMODELO.AsString; //COD_MOD	Cï¿½digo do modelo do documento fiscal, conforme a Tabela 4.1.1 (Cï¿½digo 02 ï¿½ Nota Fiscal de Venda a Consumidor)	C	002*
 
             COD_SIT       := tipoDocumentoFiscal(cdsNFVendaNFE_FINNFE.AsString);
             serie_NF_sai  := IntToStr(dm.nfe_serie_receita); // 19/02/19 trim(cdsNFVendaSERIE.AsString);
 
             if (Length(serie_NF_sai) = 1) then
-              SER         := trim('00' + serie_NF_sai) //04	SER	Série do documento fiscal	C	003	-
+              SER         := trim('00' + serie_NF_sai) //04	SER	Sï¿½rie do documento fiscal	C	003	-
             else if (Length(serie_NF_sai) = 2) then
-              SER           := trim('0' + serie_NF_sai) //04	SER	Série do documento fiscal	C	003	-
+              SER           := trim('0' + serie_NF_sai) //04	SER	Sï¿½rie do documento fiscal	C	003	-
             else
-              SER           := serie_NF_sai; //04	SER	Série do documento fiscal	C	003	-
+              SER           := serie_NF_sai; //04	SER	Sï¿½rie do documento fiscal	C	003	-
             NUM_DOC       := IntToStr(cdsNFVendaNOTAFISCAL.AsInteger);
             if cdsNFVendaNOTAFISCAL.AsInteger = 9518 then
                td1 := 0;
@@ -2264,7 +2277,7 @@ begin
             end
             else if (cdsNFVendaFRETE.AsString = '2') then
             begin
-              IND_FRT := tfPorContaTerceiros;  // 2 - Por conta do destinatário
+              IND_FRT := tfPorContaTerceiros;  // 2 - Por conta do destinatï¿½rio
             end
             else if (cdsNFVendaFRETE.AsString = '3') then
             begin
@@ -2276,7 +2289,7 @@ begin
             end
             else if (cdsNFVendaFRETE.AsString = '9') then
             begin
-              IND_FRT := tfSemCobrancaFrete;      // 9 - Sem cobrança de frete
+              IND_FRT := tfSemCobrancaFrete;      // 9 - Sem cobranï¿½a de frete
             end
             else
             begin
@@ -2330,11 +2343,11 @@ begin
             IItens := 1;
             { ***************************************************************************
             Para cada registro C100, obrigatoriamente deve ser apresentado, pelo menos,
-            um registro C170 e um registro C190, observadas as exceções abaixo relaciona-
+            um registro C170 e um registro C190, observadas as exceï¿½ï¿½es abaixo relaciona-
             das:
-            Exceção 2: Notas Fiscais Eletrônicas - NF-e de emissão própria: regra geral,
+            Exceï¿½ï¿½o 2: Notas Fiscais Eletrï¿½nicas - NF-e de emissï¿½o prï¿½pria: regra geral,
             devem ser apresentados somente os registros C100 e C190, e, se existirem
-            ajustes de documento fiscais determinados por legislação estadual (tabela 5.3
+            ajustes de documento fiscais determinados por legislaï¿½ï¿½o estadual (tabela 5.3
             do Ato COTEPE ICMS 09/08)
             *****************************************************************************}
             if ((tem_ajuste = 'S') and (cdsNFVendaNFE_FINNFE.AsString <> 'fnDenegado')) then
@@ -2342,7 +2355,7 @@ begin
               // Para NF de SAIDA nao precisa registro C170
               While not cdsItens.Eof do
               begin
-                //c170 - Complemento de Documento – Itens do Documento (códigos 01, 1B, 04 e 55)
+                //c170 - Complemento de Documento ï¿½ Itens do Documento (cï¿½digos 01, 1B, 04 e 55)
                 with RegistroC170New do   //Inicio Adicionar os Itens:
                 begin
                   NUM_ITEM         := FormatFloat('000', IItens);
@@ -2404,7 +2417,7 @@ begin
             end;
             if (cdsNFVendaNFE_FINNFE.AsString <> 'fnDenegado') then
             begin
-              // REGISTRO C190: REGISTRO ANALÍTICO DO DOCUMENTO (CÓDIGO 01, 1B, 04 E 55).
+              // REGISTRO C190: REGISTRO ANALï¿½TICO DO DOCUMENTO (Cï¿½DIGO 01, 1B, 04 E 55).
               if (cdsVC190.Active) then
                 cdsVC190.Close;
               cdsVC190.Params[0].AsInteger := cdsNFVendaCODMOVIMENTO.AsInteger;
@@ -2468,7 +2481,7 @@ begin
           with RegistroC800New do
           begin
             //IND_OPER      := tpSaidaPrestacao; // 1-Saida
-            //IND_EMIT      := edEmissaoPropria;   // 0 - Emissão própria // 1 - Terceiro
+            //IND_EMIT      := edEmissaoPropria;   // 0 - Emissï¿½o prï¿½pria // 1 - Terceiro
             //COD_PART      := FormatFloat('200000',cdsSatCODCLIENTE.asInteger);
             COD_MOD       := '59';
             COD_SIT       := sdRegular;
@@ -2487,7 +2500,7 @@ begin
             VL_PIS_ST     := 0;
             VL_COFINS_ST  := 0;
           end;
-          // REGISTRO C850: REGISTRO ANALÍTICO DO CF-E_SAT
+          // REGISTRO C850: REGISTRO ANALï¿½TICO DO CF-E_SAT
           if (cdsSatAnal.Active) then
             cdsSatAnal.Close;
           cdsSatAnal.Params[2].AsInteger := cdsSatCODMOVIMENTO.AsInteger;
@@ -2511,7 +2524,7 @@ begin
           end;
           cdsSat.Next;
         end;
-        // REGISTRO C890: REGISTRO ANALÍTICO DO CF-E_SAT
+        // REGISTRO C890: REGISTRO ANALï¿½TICO DO CF-E_SAT
         {
         if (cdsSatAnal.Active) then
           cdsSatAnal.Close;
@@ -2593,7 +2606,7 @@ begin
         if (tipoLigacao = 'Bifasico') then
           TP_LIGACAO := tlBifasico;
         if(tipoLigacao = 'Trifasico') then
-          TP_LIGACAO := tlTrifasico;            // 3 - Trifásico
+          TP_LIGACAO := tlTrifasico;            // 3 - Trifï¿½sico
         CHV_DOCe := '';
         FIN_DOCe := fedcNormal;
         CHV_DOCe_REF := '';
@@ -2602,11 +2615,11 @@ begin
                             dm.cds_EmpresaRAZAO.AsString);
         COD_CTA := '';
 
-        COD_MOD_DOC_REF :=  '';            /// Código do modelo do documento fiscal referenciado, conforme a Tabela 4.1.1
-        HASH_DOC_REF    := '';             /// Código de autenticação digital do registro (Convênio 115/2003).
-        SER_DOC_REF     := '';             /// Série do documento fiscal referenciado.
-        NUM_DOC_REF     := '';             /// Número do documento fiscal referenciado.
-        MES_DOC_REF     := '';             /// Mês e ano da emissão do documento fiscal referenciado.
+        COD_MOD_DOC_REF := '66';            /// Cï¿½digo do modelo do documento fiscal referenciado, conforme a Tabela 4.1.1
+        HASH_DOC_REF    := '';             /// Cï¿½digo de autenticaï¿½ï¿½o digital do registro (Convï¿½nio 115/2003).
+        SER_DOC_REF     := '';             /// Sï¿½rie do documento fiscal referenciado.
+        NUM_DOC_REF     := '';             /// Nï¿½mero do documento fiscal referenciado.
+        MES_DOC_REF     := '';             /// Mï¿½s e ano da emissï¿½o do documento fiscal referenciado.
         OUTRAS_DED      := 0;              /// Energia injetada
         ENER_INJET      := 0;
       end;
@@ -2650,7 +2663,7 @@ procedure TfNfeIcms.blocoD;
 var
   tem_dados: String;
 begin
-  // Alimenta o componente com informações para gerar todos os registros do
+  // Alimenta o componente com informaï¿½ï¿½es para gerar todos os registros do
   // Bloco D
   //Primeiro as NFs de Entrada
   if (cdsCompra.Active) then
@@ -2690,17 +2703,17 @@ begin
               with RegistroD100.New do
               begin
                 IND_OPER      := tpEntradaAquisicao; // tpEntradaAquisicao, // 0 - Entrada
-                IND_EMIT      := edTerceiros;   // 0 - Emissão própria // 1 - Terceiro
+                IND_EMIT      := edTerceiros;   // 0 - Emissï¿½o prï¿½pria // 1 - Terceiro
 
                 COD_PART      := FormatFloat('100000', cdsCompraCODFORNECEDOR.asInteger);
                 COD_MOD       := '57';
                 COD_SIT       := sdRegular;
                 if (Length(cdsCompraSERIE.AsString) = 1) then
-                  SER           := trim('00' + Trim(cdsCompraSERIE.AsString)) //04	SER	Série do documento fiscal	C	003	-
+                  SER           := trim('00' + Trim(cdsCompraSERIE.AsString)) //04	SER	Sï¿½rie do documento fiscal	C	003	-
                 else if (Length(cdsCompraSERIE.AsString) = 2) then
-                  SER           := trim('0' + Trim(cdsCompraSERIE.AsString)) //04	SER	Série do documento fiscal	C	003	-
+                  SER           := trim('0' + Trim(cdsCompraSERIE.AsString)) //04	SER	Sï¿½rie do documento fiscal	C	003	-
                 else
-                  SER           := Trim(cdsCompraSERIE.AsString); //04	SER	Série do documento fiscal	C	003	-
+                  SER           := Trim(cdsCompraSERIE.AsString); //04	SER	Sï¿½rie do documento fiscal	C	003	-
                 NUM_DOC       := IntToStr(cdsCompraNOTAFISCAL.AsInteger);
                 CHV_CTE       := Trim(copy(cdsCompraCHAVENF.AsString,0,44));
                 DT_DOC        := cdsCompraDATACOMPRA.AsDateTime;
@@ -2711,7 +2724,7 @@ begin
                 else begin
                   DT_A_P := cdsCompraDATA_ENTREGA.AsDateTime;
                 end;
-                TP_CT_e  := '0';   // 0 - CT-e Normal; 1 - CT-e de Complemento de Valores; 2 - CT-e de Anulação; 3 - CT-e ...
+                TP_CT_e  := '0';   // 0 - CT-e Normal; 1 - CT-e de Complemento de Valores; 2 - CT-e de Anulaï¿½ï¿½o; 3 - CT-e ...
                 VL_DOC        := cdsCompraVALOR.AsFloat-cdsCompraDESCONTO.AsFloat;
                 VL_DESC       := cdsCompraDESCONTO.AsFloat;
                 if (cdsNFVendaFRETE.AsString = '0') then
@@ -2724,7 +2737,7 @@ begin
                 end
                 else if (cdsNFVendaFRETE.AsString = '2') then
                 begin
-                  IND_FRT := tfPorContaTerceiros;  // 2 - Por conta do destinatário
+                  IND_FRT := tfPorContaTerceiros;  // 2 - Por conta do destinatï¿½rio
                 end
                 else if (cdsNFVendaFRETE.AsString = '3') then
                 begin
@@ -2736,7 +2749,7 @@ begin
                 end
                 else if (cdsNFVendaFRETE.AsString = '9') then
                 begin
-                  IND_FRT := tfSemCobrancaFrete;      // 9 - Sem cobrança de frete
+                  IND_FRT := tfSemCobrancaFrete;      // 9 - Sem cobranï¿½a de frete
                 end
                 else
                 begin
@@ -2834,36 +2847,36 @@ begin
 
   // Limpa a lista de erros.
   memoError.Lines.Clear;
-  // Informa o pasta onde será salvo o arquivo TXT.
+  // Informa o pasta onde serï¿½ salvo o arquivo TXT.
   ACBrSPEDFiscal1.Path := 'c:\home\';
   ACBrSPEDFiscal1.Arquivo := edtFile.Text;
 
 
   blocoO; // FEITO 12/01/2013 - Carlos
   bloco1;
-  //blocoA; // DOCUMENTOS FISCAIS - SERVIÇOS (NÃO SUJEITOS AO ICMS)
+  //blocoA; // DOCUMENTOS FISCAIS - SERVIï¿½OS (Nï¿½O SUJEITOS AO ICMS)
   blocoC;  // Linha do exemplo 430
-  blocoD;  // DOCUMENTOS FISCAIS - SERVIÇOS (ICMS)
+  blocoD;  // DOCUMENTOS FISCAIS - SERVIï¿½OS (ICMS)
 
-  //bloco E - Apuração do ICMS e do IPI
+  //bloco E - Apuraï¿½ï¿½o do ICMS e do IPI
   bloco_E;
   bloco_e_ipi;
 
-  //bloco G - Controle do Crédito de ICMS do Ativo Permanente – CIAP
+  //bloco G - Controle do Crï¿½dito de ICMS do Ativo Permanente ï¿½ CIAP
 
-  //bloco H - Inventário Físico
+  //bloco H - Inventï¿½rio Fï¿½sico
   if (chkInventario.Checked) then
     blocoH;
 
   blocoK;
 
-  // Método que gera o arquivo TXT.
+  // Mï¿½todo que gera o arquivo TXT.
   ACBrSPEDFiscal1.SaveFileTXT ;
 
   // Carrega o arquivo TXT no memo.
   LoadToMemo;
 
-  // Habilita os botões
+  // Habilita os botï¿½es
   cbConcomitante.Enabled := True ;
   MessageDlg('Arquivo gerado com sucesso.', mtInformation, [mbOK], 0);
 end;
@@ -2879,7 +2892,7 @@ begin
   // Limpa a lista de erros.
   memoError.Lines.Clear;
 
-  // Método que gera o arquivo TXT.
+  // Mï¿½todo que gera o arquivo TXT.
   ACBrSPEDfiscal1.SaveFileTXT ;
 end;
 
@@ -2943,84 +2956,84 @@ begin
   cod := util.RemoveChar(cod);
   result := cod;
   if (cod = '') then
-    MessageDlg('Código do IBGE não preenchido para ' + quem + '.', mtWarning, [mbOK], 0);
+    MessageDlg('Cï¿½digo do IBGE nï¿½o preenchido para ' + quem + '.', mtWarning, [mbOK], 0);
 end;
 
 {function TfNfeIcms.cstPis(cstP: String): TACBrSituacaoTribPIS;
 begin
   case StrToInt(cstP) of
-    1 : result := stpisValorAliquotaNormal;                         // '01' // Operação Tributável com Alíquota Básica   // valor da operação alíquota normal (cumulativo/não cumulativo)).
-    2 : result := stpisValorAliquotaDiferenciada;                   // '02' // Operação Tributável com Alíquota Diferenciada // valor da operação (alíquota diferenciada)).
-    3 : result := stpisQtdeAliquotaUnidade;                            // '03' // Operação Tributável com Alíquota por Unidade de Medida de Produto // quantidade vendida x alíquota por unidade de produto).
-    4 : result := stpisMonofaticaAliquotaZero;                         // '04' // Operação Tributável Monofásica - Revenda a Alíquota Zero
-    5 : result := stpisValorAliquotaPorST;                             // '05' // Operação Tributável por Substituição Tributária
-    6 : result := stpisAliquotaZero;                                   // '06' // Operação Tributável a Alíquota Zero
-    7 : result := stpisIsentaContribuicao;                             // '07' // Operação Isenta da Contribuição
-    8 : result := stpisSemIncidenciaContribuicao;                      // '08' // Operação sem Incidência da Contribuição
-    9 : result := stpisSuspensaoContribuicao;                          // '09' // Operação com Suspensão da Contribuição
-   49 : result := stpisOutrasOperacoesSaida;                           // '49' // Outras Operações de Saída
-   50 : result := stpisOperCredExcRecTribMercInt;                      // '50' // Operação com Direito a Crédito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno
-   51 : result := stpisOperCredExcRecNaoTribMercInt;                   // '51' // Operação com Direito a Crédito – Vinculada Exclusivamente a Receita Não Tributada no Mercado Interno
-   52 : result := stpisOperCredExcRecExportacao;                      // '52' // Operação com Direito a Crédito - Vinculada Exclusivamente a Receita de Exportação
-   53 : result := stpisOperCredRecTribNaoTribMercInt;                  // '53' // Operação com Direito a Crédito - Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno
-   54 : result := stpisOperCredRecTribMercIntEExportacao;              // '54' // Operação com Direito a Crédito - Vinculada a Receitas Tributadas no Mercado Interno e de Exportação
-   55 : result := stpisOperCredRecNaoTribMercIntEExportacao;           // '55' // Operação com Direito a Crédito - Vinculada a Receitas Não-Tributadas no Mercado Interno e de Exportação
-   56 : result := stpisOperCredRecTribENaoTribMercIntEExportacao;      // '56' // Operação com Direito a Crédito - Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno, e de Exportação
-   60 : result := stpisCredPresAquiExcRecTribMercInt;                  // '60' // Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita Tributada no Mercado Interno
-   61 : result := stpisCredPresAquiExcRecNaoTribMercInt;               // '61' // Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita Não-Tributada no Mercado Interno
-   62 : result := stpisCredPresAquiExcExcRecExportacao;                // '62' // Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita de Exportação
-   63 : result := stpisCredPresAquiRecTribNaoTribMercInt;              // '63' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno
-   64 : result := stpisCredPresAquiRecTribMercIntEExportacao;          // '64' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas no Mercado Interno e de Exportação
-   65 : result := stpisCredPresAquiRecNaoTribMercIntEExportacao;       // '65' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Não-Tributadas no Mercado Interno e de Exportação
-   66 : result := stpisCredPresAquiRecTribENaoTribMercIntEExportacao;  // '66' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno, e de Exportação
-   67 : result := stpisOutrasOperacoes_CredPresumido;                  // '67' // Crédito Presumido - Outras Operações
-   70 : result := stpisOperAquiSemDirCredito;                          // '70' // Operação de Aquisição sem Direito a Crédito
-   71 : result := stpisOperAquiComIsensao;                             // '71' // Operação de Aquisição com Isenção
-   72 : result := stpisOperAquiComSuspensao;                           // '72' // Operação de Aquisição com Suspensão
-   73 : result := stpisOperAquiAliquotaZero;                           // '73' // Operação de Aquisição a Alíquota Zero
-   74 : result := stpisOperAqui_SemIncidenciaContribuicao;             // '74' // Operação de Aquisição sem Incidência da Contribuição
-   75 : result := stpisOperAquiPorST;                                  // '75' // Operação de Aquisição por Substituição Tributária
-   98 : result := stpisOutrasOperacoesEntrada;                         // '98' // Outras Operações de Entrada
-   99 : result := stpisOutrasOperacoes;                                // '99' // Outras Operações
+    1 : result := stpisValorAliquotaNormal;                         // '01' // Operaï¿½ï¿½o Tributï¿½vel com Alï¿½quota Bï¿½sica   // valor da operaï¿½ï¿½o alï¿½quota normal (cumulativo/nï¿½o cumulativo)).
+    2 : result := stpisValorAliquotaDiferenciada;                   // '02' // Operaï¿½ï¿½o Tributï¿½vel com Alï¿½quota Diferenciada // valor da operaï¿½ï¿½o (alï¿½quota diferenciada)).
+    3 : result := stpisQtdeAliquotaUnidade;                            // '03' // Operaï¿½ï¿½o Tributï¿½vel com Alï¿½quota por Unidade de Medida de Produto // quantidade vendida x alï¿½quota por unidade de produto).
+    4 : result := stpisMonofaticaAliquotaZero;                         // '04' // Operaï¿½ï¿½o Tributï¿½vel Monofï¿½sica - Revenda a Alï¿½quota Zero
+    5 : result := stpisValorAliquotaPorST;                             // '05' // Operaï¿½ï¿½o Tributï¿½vel por Substituiï¿½ï¿½o Tributï¿½ria
+    6 : result := stpisAliquotaZero;                                   // '06' // Operaï¿½ï¿½o Tributï¿½vel a Alï¿½quota Zero
+    7 : result := stpisIsentaContribuicao;                             // '07' // Operaï¿½ï¿½o Isenta da Contribuiï¿½ï¿½o
+    8 : result := stpisSemIncidenciaContribuicao;                      // '08' // Operaï¿½ï¿½o sem Incidï¿½ncia da Contribuiï¿½ï¿½o
+    9 : result := stpisSuspensaoContribuicao;                          // '09' // Operaï¿½ï¿½o com Suspensï¿½o da Contribuiï¿½ï¿½o
+   49 : result := stpisOutrasOperacoesSaida;                           // '49' // Outras Operaï¿½ï¿½es de Saï¿½da
+   50 : result := stpisOperCredExcRecTribMercInt;                      // '50' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno
+   51 : result := stpisOperCredExcRecNaoTribMercInt;                   // '51' // Operaï¿½ï¿½o com Direito a Crï¿½dito ï¿½ Vinculada Exclusivamente a Receita Nï¿½o Tributada no Mercado Interno
+   52 : result := stpisOperCredExcRecExportacao;                      // '52' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada Exclusivamente a Receita de Exportaï¿½ï¿½o
+   53 : result := stpisOperCredRecTribNaoTribMercInt;                  // '53' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno
+   54 : result := stpisOperCredRecTribMercIntEExportacao;              // '54' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+   55 : result := stpisOperCredRecNaoTribMercIntEExportacao;           // '55' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Nï¿½o-Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+   56 : result := stpisOperCredRecTribENaoTribMercIntEExportacao;      // '56' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno, e de Exportaï¿½ï¿½o
+   60 : result := stpisCredPresAquiExcRecTribMercInt;                  // '60' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada Exclusivamente a Receita Tributada no Mercado Interno
+   61 : result := stpisCredPresAquiExcRecNaoTribMercInt;               // '61' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada Exclusivamente a Receita Nï¿½o-Tributada no Mercado Interno
+   62 : result := stpisCredPresAquiExcExcRecExportacao;                // '62' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada Exclusivamente a Receita de Exportaï¿½ï¿½o
+   63 : result := stpisCredPresAquiRecTribNaoTribMercInt;              // '63' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno
+   64 : result := stpisCredPresAquiRecTribMercIntEExportacao;          // '64' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+   65 : result := stpisCredPresAquiRecNaoTribMercIntEExportacao;       // '65' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Nï¿½o-Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+   66 : result := stpisCredPresAquiRecTribENaoTribMercIntEExportacao;  // '66' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno, e de Exportaï¿½ï¿½o
+   67 : result := stpisOutrasOperacoes_CredPresumido;                  // '67' // Crï¿½dito Presumido - Outras Operaï¿½ï¿½es
+   70 : result := stpisOperAquiSemDirCredito;                          // '70' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o sem Direito a Crï¿½dito
+   71 : result := stpisOperAquiComIsensao;                             // '71' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o com Isenï¿½ï¿½o
+   72 : result := stpisOperAquiComSuspensao;                           // '72' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o com Suspensï¿½o
+   73 : result := stpisOperAquiAliquotaZero;                           // '73' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o a Alï¿½quota Zero
+   74 : result := stpisOperAqui_SemIncidenciaContribuicao;             // '74' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o sem Incidï¿½ncia da Contribuiï¿½ï¿½o
+   75 : result := stpisOperAquiPorST;                                  // '75' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o por Substituiï¿½ï¿½o Tributï¿½ria
+   98 : result := stpisOutrasOperacoesEntrada;                         // '98' // Outras Operaï¿½ï¿½es de Entrada
+   99 : result := stpisOutrasOperacoes;                                // '99' // Outras Operaï¿½ï¿½es
  end;
 end;
 
 function TfNfeIcms.cstCofins(cstC: String): TACBrSituacaoTribCOFINS;
 begin
   Case StrToInt(cstC) of
-    1 : Result := stcofinsValorAliquotaNormal;                           // '01' // Operação Tributável com Alíquota Básica                           // valor da operação alíquota normal (cumulativo/não cumulativo)).
-    2 : Result := stcofinsValorAliquotaDiferenciada;                     // '02' // Operação Tributável com Alíquota Diferenciada                     // valor da operação (alíquota diferenciada)).
-    3 : Result := stcofinsQtdeAliquotaUnidade;                           // '03' // Operação Tributável com Alíquota por Unidade de Medida de Produto // quantidade vendida x alíquota por unidade de produto).
-    4 : Result := stcofinsMonofaticaAliquotaZero;                        // '04' // Operação Tributável Monofásica - Revenda a Alíquota Zero
-    5 : Result := stcofinsValorAliquotaPorST;                            // '05' // Operação Tributável por Substituição Tributária
-    6 : Result := stcofinsAliquotaZero;                                  // '06' // Operação Tributável a Alíquota Zero
-    7 : Result := stcofinsIsentaContribuicao;                            // '07' // Operação Isenta da Contribuição
-    8 : Result := stcofinsSemIncidenciaContribuicao;                     // '08' // Operação sem Incidência da Contribuição
-    9 : Result := stcofinsSuspensaoContribuicao;                         // '09' // Operação com Suspensão da Contribuição
-    49 : Result := stcofinsOutrasOperacoesSaida;                          // '49' // Outras Operações de Saída
-    50 : Result := stcofinsOperCredExcRecTribMercInt;                     // '50' // Operação com Direito a Crédito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno
-    51 : Result := stcofinsOperCredExcRecNaoTribMercInt;                  // '51' // Operação com Direito a Crédito - Vinculada Exclusivamente a Receita Não-Tributada no Mercado Interno
-    52 : Result := stcofinsOperCredExcRecExportacao;                     // '52' // Operação com Direito a Crédito - Vinculada Exclusivamente a Receita de Exportação
-    53 : Result := stcofinsOperCredRecTribNaoTribMercInt;                 // '53' // Operação com Direito a Crédito - Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno
-    54 : Result := stcofinsOperCredRecTribMercIntEExportacao;             // '54' // Operação com Direito a Crédito - Vinculada a Receitas Tributadas no Mercado Interno e de Exportação
-    55 : Result := stcofinsOperCredRecNaoTribMercIntEExportacao;          // '55' // Operação com Direito a Crédito - Vinculada a Receitas Não Tributadas no Mercado Interno e de Exportação
-    56 : Result := stcofinsOperCredRecTribENaoTribMercIntEExportacao;     // '56' // Operação com Direito a Crédito - Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno e de Exportação
-    60 : Result := stcofinsCredPresAquiExcRecTribMercInt;                 // '60' // Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita Tributada no Mercado Interno
-    61 : Result := stcofinsCredPresAquiExcRecNaoTribMercInt;              // '61' // Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita Não-Tributada no Mercado Interno
-    62 : Result := stcofinsCredPresAquiExcExcRecExportacao;               // '62' // Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita de Exportação
-    63 : Result := stcofinsCredPresAquiRecTribNaoTribMercInt;             // '63' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno
-    64 : Result := stcofinsCredPresAquiRecTribMercIntEExportacao;         // '64' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas no Mercado Interno e de Exportação
-    65 : Result := stcofinsCredPresAquiRecNaoTribMercIntEExportacao;      // '65' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Não-Tributadas no Mercado Interno e de Exportação
-    66 : Result := stcofinsCredPresAquiRecTribENaoTribMercIntEExportacao; // '66' // Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno e de Exportação
-    67 : Result := stcofinsOutrasOperacoes_CredPresumido;                 // '67' // Crédito Presumido - Outras Operações
-    70 : Result := stcofinsOperAquiSemDirCredito;                         // '70' // Operação de Aquisição sem Direito a Crédito
-    71 : Result := stcofinsOperAquiComIsensao;                            // '71' // Operação de Aquisição com Isenção
-    72 : Result := stcofinsOperAquiComSuspensao;                          // '72' // Operação de Aquisição com Suspensão
-    73 : Result := stcofinsOperAquiAliquotaZero;                          // '73' // Operação de Aquisição a Alíquota Zero
-    74 : Result := stcofinsOperAqui_SemIncidenciaContribuicao;            // '74' // Operação de Aquisição sem Incidência da Contribuição
-    75 : Result := stcofinsOperAquiPorST;                                 // '75' // Operação de Aquisição por Substituição Tributária
-    98 : Result := stcofinsOutrasOperacoesEntrada;                        // '98' // Outras Operações de Entrada
-    99 : Result := stcofinsOutrasOperacoes;                                // '99' // Outras Operações
+    1 : Result := stcofinsValorAliquotaNormal;                           // '01' // Operaï¿½ï¿½o Tributï¿½vel com Alï¿½quota Bï¿½sica                           // valor da operaï¿½ï¿½o alï¿½quota normal (cumulativo/nï¿½o cumulativo)).
+    2 : Result := stcofinsValorAliquotaDiferenciada;                     // '02' // Operaï¿½ï¿½o Tributï¿½vel com Alï¿½quota Diferenciada                     // valor da operaï¿½ï¿½o (alï¿½quota diferenciada)).
+    3 : Result := stcofinsQtdeAliquotaUnidade;                           // '03' // Operaï¿½ï¿½o Tributï¿½vel com Alï¿½quota por Unidade de Medida de Produto // quantidade vendida x alï¿½quota por unidade de produto).
+    4 : Result := stcofinsMonofaticaAliquotaZero;                        // '04' // Operaï¿½ï¿½o Tributï¿½vel Monofï¿½sica - Revenda a Alï¿½quota Zero
+    5 : Result := stcofinsValorAliquotaPorST;                            // '05' // Operaï¿½ï¿½o Tributï¿½vel por Substituiï¿½ï¿½o Tributï¿½ria
+    6 : Result := stcofinsAliquotaZero;                                  // '06' // Operaï¿½ï¿½o Tributï¿½vel a Alï¿½quota Zero
+    7 : Result := stcofinsIsentaContribuicao;                            // '07' // Operaï¿½ï¿½o Isenta da Contribuiï¿½ï¿½o
+    8 : Result := stcofinsSemIncidenciaContribuicao;                     // '08' // Operaï¿½ï¿½o sem Incidï¿½ncia da Contribuiï¿½ï¿½o
+    9 : Result := stcofinsSuspensaoContribuicao;                         // '09' // Operaï¿½ï¿½o com Suspensï¿½o da Contribuiï¿½ï¿½o
+    49 : Result := stcofinsOutrasOperacoesSaida;                          // '49' // Outras Operaï¿½ï¿½es de Saï¿½da
+    50 : Result := stcofinsOperCredExcRecTribMercInt;                     // '50' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno
+    51 : Result := stcofinsOperCredExcRecNaoTribMercInt;                  // '51' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada Exclusivamente a Receita Nï¿½o-Tributada no Mercado Interno
+    52 : Result := stcofinsOperCredExcRecExportacao;                     // '52' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada Exclusivamente a Receita de Exportaï¿½ï¿½o
+    53 : Result := stcofinsOperCredRecTribNaoTribMercInt;                 // '53' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno
+    54 : Result := stcofinsOperCredRecTribMercIntEExportacao;             // '54' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+    55 : Result := stcofinsOperCredRecNaoTribMercIntEExportacao;          // '55' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Nï¿½o Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+    56 : Result := stcofinsOperCredRecTribENaoTribMercIntEExportacao;     // '56' // Operaï¿½ï¿½o com Direito a Crï¿½dito - Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+    60 : Result := stcofinsCredPresAquiExcRecTribMercInt;                 // '60' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada Exclusivamente a Receita Tributada no Mercado Interno
+    61 : Result := stcofinsCredPresAquiExcRecNaoTribMercInt;              // '61' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada Exclusivamente a Receita Nï¿½o-Tributada no Mercado Interno
+    62 : Result := stcofinsCredPresAquiExcExcRecExportacao;               // '62' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada Exclusivamente a Receita de Exportaï¿½ï¿½o
+    63 : Result := stcofinsCredPresAquiRecTribNaoTribMercInt;             // '63' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno
+    64 : Result := stcofinsCredPresAquiRecTribMercIntEExportacao;         // '64' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+    65 : Result := stcofinsCredPresAquiRecNaoTribMercIntEExportacao;      // '65' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Nï¿½o-Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+    66 : Result := stcofinsCredPresAquiRecTribENaoTribMercIntEExportacao; // '66' // Crï¿½dito Presumido - Operaï¿½ï¿½o de Aquisiï¿½ï¿½o Vinculada a Receitas Tributadas e Nï¿½o-Tributadas no Mercado Interno e de Exportaï¿½ï¿½o
+    67 : Result := stcofinsOutrasOperacoes_CredPresumido;                 // '67' // Crï¿½dito Presumido - Outras Operaï¿½ï¿½es
+    70 : Result := stcofinsOperAquiSemDirCredito;                         // '70' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o sem Direito a Crï¿½dito
+    71 : Result := stcofinsOperAquiComIsensao;                            // '71' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o com Isenï¿½ï¿½o
+    72 : Result := stcofinsOperAquiComSuspensao;                          // '72' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o com Suspensï¿½o
+    73 : Result := stcofinsOperAquiAliquotaZero;                          // '73' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o a Alï¿½quota Zero
+    74 : Result := stcofinsOperAqui_SemIncidenciaContribuicao;            // '74' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o sem Incidï¿½ncia da Contribuiï¿½ï¿½o
+    75 : Result := stcofinsOperAquiPorST;                                 // '75' // Operaï¿½ï¿½o de Aquisiï¿½ï¿½o por Substituiï¿½ï¿½o Tributï¿½ria
+    98 : Result := stcofinsOutrasOperacoesEntrada;                        // '98' // Outras Operaï¿½ï¿½es de Entrada
+    99 : Result := stcofinsOutrasOperacoes;                                // '99' // Outras Operaï¿½ï¿½es
   end;
 end;}
 {
@@ -3028,19 +3041,19 @@ function TfNfeIcms.cstIcms(cstI: String): TACBrSituacaoTribICMS;
 begin
   Case StrtoInt(CstI) of
       0 : Result := sticmsTributadaIntegralmente;    // '000' //	Tributada integralmente
-     10 : Result := sticmsTributadaComCobracaPorST;  // '010' //	Tributada e com cobrança do ICMS por substituição tributária
-     20 : Result := sticmsComReducao;                // '020' //	Com redução de base de cálculo
-     30 : Result := sticmsIsentaComCobracaPorST;     // '030' //	Isenta ou não tributada e com cobrança do ICMS por substituição tributária
+     10 : Result := sticmsTributadaComCobracaPorST;  // '010' //	Tributada e com cobranï¿½a do ICMS por substituiï¿½ï¿½o tributï¿½ria
+     20 : Result := sticmsComReducao;                // '020' //	Com reduï¿½ï¿½o de base de cï¿½lculo
+     30 : Result := sticmsIsentaComCobracaPorST;     // '030' //	Isenta ou nï¿½o tributada e com cobranï¿½a do ICMS por substituiï¿½ï¿½o tributï¿½ria
      40 : Result := sticmsIsenta;                    // '040' //	Isenta
-     41 : Result := sticmsNaoTributada;              // '041' //	Não tributada
-     50 : Result := sticmsSuspensao;                 // '050' //	Suspensão
+     41 : Result := sticmsNaoTributada;              // '041' //	Nï¿½o tributada
+     50 : Result := sticmsSuspensao;                 // '050' //	Suspensï¿½o
      51 : Result := sticmsDiferimento;               // '051' //	Diferimento
-     60 : Result := sticmsCobradoAnteriormentePorST; // '060' //	ICMS cobrado anteriormente por substituição tributária
-     70 : Result := sticmsComReducaoPorST;           // '070' //	Com redução de base de cálculo e cobrança do ICMS por substituição tributária
+     60 : Result := sticmsCobradoAnteriormentePorST; // '060' //	ICMS cobrado anteriormente por substituiï¿½ï¿½o tributï¿½ria
+     70 : Result := sticmsComReducaoPorST;           // '070' //	Com reduï¿½ï¿½o de base de cï¿½lculo e cobranï¿½a do ICMS por substituiï¿½ï¿½o tributï¿½ria
      90 : Result := sticmsOutros;                    // '090' //	Outros
     300 : Result := sticmsSimplesNacionalImune;      // '300' // Simples Nacional - Imune
-    400 : Result := sticmsSimplesNacionalNaoTributada;// '400' // Simples Nacional - Não tributada pelo Simples Nacional
-    500 : Result := sticmsSimplesNacionalCobradoAnteriormentePorST;// '500' // Simples Nacional - ICMS cobrado anteriormente por substituição tributária (substituído) ou por antecipação
+    400 : Result := sticmsSimplesNacionalNaoTributada;// '400' // Simples Nacional - Nï¿½o tributada pelo Simples Nacional
+    500 : Result := sticmsSimplesNacionalCobradoAnteriormentePorST;// '500' // Simples Nacional - ICMS cobrado anteriormente por substituiï¿½ï¿½o tributï¿½ria (substituï¿½do) ou por antecipaï¿½ï¿½o
     900 : Result := sticmsSimplesNacionalOutros;     // '900' // Simples Nacional - Outros
   end;
 end;  }
@@ -3161,7 +3174,7 @@ begin
       VL_TOT_DED       := sqlTotalEntradaVLR_ICMS.AsFloat;
     end;
 
-    //GUIA PRÁTICO DA EFD - Versão 2.0.18
+    //GUIA PRï¿½TICO DA EFD - Versï¿½o 2.0.18
 
     if (cdsDifal.Active) then
       cdsDifal.Close;
@@ -3186,10 +3199,10 @@ begin
         with RegistroE310New do
         begin
           // Indicador de movimento:
-          // 0 – Sem operações com ICMS Diferencial de
-          //    Alíquota da UF de Origem/Destino
-          // 1 – Com operações de ICMS Diferencial de
-          //    Alíquota da UF de Origem/Destino
+          // 0 ï¿½ Sem operaï¿½ï¿½es com ICMS Diferencial de
+          //    Alï¿½quota da UF de Origem/Destino
+          // 1 ï¿½ Com operaï¿½ï¿½es de ICMS Diferencial de
+          //    Alï¿½quota da UF de Origem/Destino
           if ((tDifal1 > 0) or
              (tDifal2 > 0) or
              (tDifal3 > 0)) then
@@ -3209,7 +3222,7 @@ begin
     //  registroe300
     //end;
     // E300
-    // O registro é obrigatório se a soma, por UF, dos valores dos campos
+    // O registro ï¿½ obrigatï¿½rio se a soma, por UF, dos valores dos campos
     // VL_ICMS_UF_DEST dos registros C101 e
     // D101 for maior que zero; ou VL_ICMS_UF_REM for maior que zero;
     // ou VL_FCP_UF_DEST dos registros C101 e D101
@@ -3229,12 +3242,12 @@ begin
     codFornEnergia := StrToInt(dm.cds_parametroDADOS.AsString);
     if (dm.cds_parametroD1.AsString = '') then
     begin
-      MessageDlg('No Parametro FORNECEDORENERGIA informar no Registro D1 o tipo de ligação (Monofasico, Bifasico ou Trifasico).', mtWarning, [mbOK], 0);
+      MessageDlg('No Parametro FORNECEDORENERGIA informar no Registro D1 o tipo de ligaï¿½ï¿½o (Monofasico, Bifasico ou Trifasico).', mtWarning, [mbOK], 0);
       Exit;
     end;
     tipoLigacao    := dm.cds_parametroD1.AsString;
   except
-    MessageDlg('O Parametro FORNECEDORENERGIA não está correto, tem que ser o Código do Fornecedor.', mtWarning, [mbOK], 0);
+    MessageDlg('O Parametro FORNECEDORENERGIA nï¿½o estï¿½ correto, tem que ser o Cï¿½digo do Fornecedor.', mtWarning, [mbOK], 0);
     Exit;
   end;
   if (not dm.cds_empresa.Active) then
@@ -3309,7 +3322,7 @@ begin
             COD_ITEM     := FormatFloat('000000', sqlInventario.FieldByName('CODPRODUTO').AsInteger); // Nao usa mascara fica como era
 
           UNID  := Trim(sqlInventario.FieldByName('UNIDADEMEDIDA').AsString);
-          if (Trim(sqlInventario.FieldByName('UNIDADEMEDIDA').AsString) = 'PÇ') then
+          if (Trim(sqlInventario.FieldByName('UNIDADEMEDIDA').AsString) = 'Pï¿½') then
             UNID := 'PC';
 
           //UNID     := sqlInventario.FieldByName('UNIDADEMEDIDA').AsString;
