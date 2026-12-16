@@ -95,7 +95,6 @@ begin
   end;
   if (versaoSistema <> versao) then
   begin
-    {
     if (versaoSistema = '1.0.0.11') then
     begin
       executaDDL('COMPRA','PRAZO','VARCHAR(40)');
@@ -1175,8 +1174,6 @@ begin
     if (versaoSistema = '1.0.0.98') then
     begin
       // comentei 19/09/2016
-      {
-
       mudaVersao('1.0.0.99');
     end;// Fim Atualizacao Versao 1.0.0.98
 
@@ -2206,13 +2203,14 @@ begin
         EXECUTADDL('NOTAFISCAL', 'NFE_DESTOPERACAO', 'VARCHAR(20)');
         //TpcnDestinoOperacao = (doInterna, doInterestadual, doExterior);
         EXECUTADDL('NOTAFISCAL', 'NFE_FORMATODANFE', 'VARCHAR(20)');
-
-          0=Sem gera��o de DANFE;
+        {
+          0=Sem geracao de DANFE;
           1=DANFE normal, Retrato;
           2=DANFE normal, Paisagem;
           3=DANFE Simplificado;
           4=DANFE NFC-e;
           5=DANFE NFC-e em mensagem eletr�nica.
+        }
         EXECUTADDL('NOTAFISCAL', 'NFE_TIPOEMISSAO', 'VARCHAR(15)');
         //TpcnTipoEmissao = (teNormal, teContingencia, teSCAN, teDPEC, teFSDA, teSVCAN, teSVCRS, teSVCSP, teOffLine);
         EXECUTADDL('NOTAFISCAL', 'NFE_INDFINAL', 'VARCHAR(20)'); // TpcnConsumidorFinal = (cfNao, cfConsumidorFinal); 0=Normal; 1=Consumidor final;
@@ -2484,6 +2482,8 @@ begin
       mudaVersao('4.4.1.0');
     end;
 
+    {  Manoel perdeu o codigo aqui (16/12/2026)
+    if (versaoSistema = '4.4.1.0') then
 
       except
         dm.sqlsisAdimin.Rollback(TD);
@@ -2616,6 +2616,7 @@ begin
       EXECUTADDL('CLASSIFICACAOFISCALNCM', 'REDBASEIPI', 'DOUBLE PRECISION');
       mudaVersao('4.5.0.0');
     end;
+    }
     if (versaoSistema = '4.5.0.0') then
     begin
       //insereouatualizaScript('trg_calcula_icms_st.sql', '4.5.0.0', StrToDate('10/08/2017'));
@@ -2773,17 +2774,36 @@ begin
       ExecutaScript('trg_calcula_icms_st.sql');
       mudaVersao('4.6.0.112');
     end;
-     if (versaoSistema = '4.6.0.50') then
+    if (versaoSistema = '4.6.0.50') then
     begin
       mudaVersao('4.6.0.112');
     end;
+
+    if (versaoSistema = '4.6.0.112') then
+    begin
+      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','CBENEF','CHAR(10)');
+      EXECUTADDL('CLASSIFICACAOFISCALNCM','CBENEF','CHAR(10)');
+      EXECUTADDL('ESTADO_ICMS','CBENEF','CHAR(10)');
+      EXECUTADDL('MOVIMENTODETALHE','CBENEF','CHAR(10)');
+      EXECUTADDL('EMPRESA','CBENEF','CHAR(10)');
+    end;
+
+
+    if (versaoSistema = '4.6.0.112') then
+    begin
+      dm.sqlsisAdimin.StartTransaction(TD);
+      dm.sqlsisAdimin.ExecuteDirect('alter TABLE DECLARACAOIMPORTACAO alter column DI_NUMDI  type  VARCHAR(20)');
+      dm.sqlsisAdimin.Commit(TD);
+      mudaVersao('4.6.0.113');
+    end;
+
     //try
     //  IniAtualiza := TIniFile.Create(ExtractFilePath(Application.ExeName) + 'atualiza.ini');
     //  IniAtualiza.WriteString('Atualizador','data',FormatDateTime('dd/mm/yyyy',now));
     //finally
     //  IniAtualiza.Free;
     //end;
-  //end; // Fim Atualizacao
+  end; // Fim Atualizacao
 end;
 
 function TfAtualizaSistema.VersaoAtual: String;
