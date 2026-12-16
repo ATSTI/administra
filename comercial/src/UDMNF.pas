@@ -1658,7 +1658,7 @@ procedure TDMNF.cds_MovimentoReconcileError(DataSet: TCustomClientDataSet;
   E: EReconcileError; UpdateKind: TUpdateKind;
   var Action: TReconcileAction);
 begin
-  MessageDlg('N�o � poss�vel gravar o registro. Erro : ' + E.Message , mtWarning,
+  MessageDlg('Não é possível gravar o registro. Erro : ' + E.Message , mtWarning,
         [mbOk], 0);
 end;
 
@@ -1725,7 +1725,7 @@ procedure TDMNF.cds_Mov_detReconcileError(DataSet: TCustomClientDataSet;
   E: EReconcileError; UpdateKind: TUpdateKind;
   var Action: TReconcileAction);
 begin
-  MessageDlg('N�o � poss�vel gravar o registro.' + #10#13 + E.Message , mtWarning,
+  MessageDlg('Não é possível gravar o registro.' + #10#13 + E.Message , mtWarning,
         [mbOk], 0);
 end;
 
@@ -1868,7 +1868,7 @@ begin
    cds_nfHORASAIDA.AsDateTime := time;
    cds_nfESPECIE.AsString := 'VOLUME';
    cds_nfFATURA.AsString := fatura_NF;
-   //Imprime no rodap� da nota o que est� na tabela Par�metro.
+   //Imprime no rodapé da nota o que está na tabela Parâmetro.
    if dm.cds_parametro.Active then
      dm.cds_parametro.Close;
    dm.cds_parametro.Params[0].AsString := 'CLASS_FISCAL_IMP';
@@ -2149,14 +2149,14 @@ procedure TDMNF.cds_vendaReconcileError(DataSet: TCustomClientDataSet;
   E: EReconcileError; UpdateKind: TUpdateKind;
   var Action: TReconcileAction);
 begin
-  MessageDlg('N�o � poss�vel gravar o registro. Erro : ' + E.Message , mtWarning,
+  MessageDlg('Não é possível gravar o registro. Erro : ' + E.Message , mtWarning,
         [mbOk], 0);
 end;
 
 procedure TDMNF.cds_Mov_detPostError(DataSet: TDataSet; E: EDatabaseError;
   var Action: TDataAction);
 begin
-  MessageDlg('N�o � poss�vel gravar o registro.' + #10#13 + E.Message , mtWarning,
+  MessageDlg('Não é possível gravar o registro.' + #10#13 + E.Message , mtWarning,
         [mbOk], 0);
 
 end;
