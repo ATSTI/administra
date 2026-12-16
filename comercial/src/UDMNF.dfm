@@ -716,16 +716,19 @@ object DMNF: TDMNF
     end
     object sds_Mov_DetP_IBS: TFloatField
       FieldName = 'P_IBS'
-<<<<<<< HEAD
+      ReadOnly = True
     end
     object sds_Mov_DetP_CBS: TFloatField
       FieldName = 'P_CBS'
+      ReadOnly = True
     end
     object sds_Mov_DetREDUCAO_IBS: TFloatField
       FieldName = 'REDUCAO_IBS'
+      ReadOnly = True
     end
     object sds_Mov_DetREDUCAO_CBS: TFloatField
       FieldName = 'REDUCAO_CBS'
+      ReadOnly = True
     end
     object sds_Mov_DetCBENEF: TStringField
       FieldName = 'CBENEF'
@@ -1151,40 +1154,18 @@ object DMNF: TDMNF
     end
     object cds_Mov_detCST_IBS_CBS: TStringField
       FieldName = 'CST_IBS_CBS'
-<<<<<<< HEAD
-=======
       ReadOnly = True
->>>>>>> 3988b00f558ccae02f77bbf9f5e91061f088bd35
       FixedChar = True
       Size = 3
     end
     object cds_Mov_detCCLASSTRIB: TStringField
       FieldName = 'CCLASSTRIB'
-<<<<<<< HEAD
-=======
       ReadOnly = True
->>>>>>> 3988b00f558ccae02f77bbf9f5e91061f088bd35
       FixedChar = True
       Size = 6
     end
     object cds_Mov_detP_IBS: TFloatField
       FieldName = 'P_IBS'
-<<<<<<< HEAD
-    end
-    object cds_Mov_detP_CBS: TFloatField
-      FieldName = 'P_CBS'
-    end
-    object cds_Mov_detREDUCAO_IBS: TFloatField
-      FieldName = 'REDUCAO_IBS'
-    end
-    object cds_Mov_detREDUCAO_CBS: TFloatField
-      FieldName = 'REDUCAO_CBS'
-    end
-    object cds_Mov_detCBENEF: TStringField
-      FieldName = 'CBENEF'
-      FixedChar = True
-      Size = 10
-=======
       ReadOnly = True
     end
     object cds_Mov_detP_CBS: TFloatField
@@ -1198,7 +1179,6 @@ object DMNF: TDMNF
     object cds_Mov_detREDUCAO_CBS: TFloatField
       FieldName = 'REDUCAO_CBS'
       ReadOnly = True
->>>>>>> 3988b00f558ccae02f77bbf9f5e91061f088bd35
     end
     object cds_Mov_detTotalPedido: TAggregateField
       Alignment = taRightJustify
