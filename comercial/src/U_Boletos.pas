@@ -466,7 +466,7 @@ begin
            //Titulo.NossoNumero := '';
            with Titulo do
            begin
-              //Abro os dados do cliente com endereço de cobrança se não existir busco pelo endereço principal
+              //Abro os dados do cliente com endereï¿½o de cobranï¿½a se nï¿½o existir busco pelo endereï¿½o principal
               if (s_cliente.Active) then
                 s_cliente.Close;
               s_cliente.Params[0].AsInteger := ds_crCODCLIENTE.AsInteger;
@@ -499,20 +499,20 @@ begin
                   ValorMoraJuros := 3; // Isento
                   PercentualMulta := 0;
                   case StrToInt(s_bancoPROTESTO.AsString) of
-                    // 00: TItulo.DataProtesto := cobBradesco;// 00 - Sem de instruções
-                    01: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,1); //01 - Cobrar juros (Dispensável se informado o valor a ser cobrado por dia de atraso).
-                    03: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,3);//03 - Protestar no 3º dia útil após vencido
-                    04: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,4);//04 - Protestar no 4º dia útil após vencido
-                    05: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,5);//05 - Protestar no 5º dia útil após vencido
+                    // 00: TItulo.DataProtesto := cobBradesco;// 00 - Sem de instruï¿½ï¿½es
+                    01: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,1); //01 - Cobrar juros (Dispensï¿½vel se informado o valor a ser cobrado por dia de atraso).
+                    03: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,3);//03 - Protestar no 3ï¿½ dia ï¿½til apï¿½s vencido
+                    04: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,4);//04 - Protestar no 4ï¿½ dia ï¿½til apï¿½s vencido
+                    05: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,5);//05 - Protestar no 5ï¿½ dia ï¿½til apï¿½s vencido
                     //06: TItulo.DataProtesto :=  //06 - Indica Protesto em dias corridos, com prazo de 6 a 29, 35 ou 40 dias Corridos.
-                    //07: TItulo.DataProtesto :=  //07 - Não protestar
-                    10: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,10);//10 - Protestar no 10º dia corrido após vencido
-                    15: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,15);//15 - Protestar no 15º dia corrido após vencido
-                    20: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,20);//20 - Protestar no 20º dia corrido após vencido
-                    //22: TItulo.DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,21)//22 - Conceder desconto só até a data estipulada
-                    25: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,25);//25 - Protestar no 25º dia corrido após vencido
-                    30: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,30);//30 - Protestar no 30º dia corrido após vencido
-                    45: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,45);//45 - Protestar no 45º dia corrido após vencido
+                    //07: TItulo.DataProtesto :=  //07 - Nï¿½o protestar
+                    10: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,10);//10 - Protestar no 10ï¿½ dia corrido apï¿½s vencido
+                    15: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,15);//15 - Protestar no 15ï¿½ dia corrido apï¿½s vencido
+                    20: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,20);//20 - Protestar no 20ï¿½ dia corrido apï¿½s vencido
+                    //22: TItulo.DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,21)//22 - Conceder desconto sï¿½ atï¿½ a data estipulada
+                    25: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,25);//25 - Protestar no 25ï¿½ dia corrido apï¿½s vencido
+                    30: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,30);//30 - Protestar no 30ï¿½ dia corrido apï¿½s vencido
+                    45: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,45);//45 - Protestar no 45ï¿½ dia corrido apï¿½s vencido
                   else
                     DataProtesto := ds_crDATAVENCIMENTO.AsDateTime;
                   end;
@@ -554,20 +554,20 @@ begin
                   ValorMoraJuros := 3; // Isento
                   PercentualMulta := s_bancoPERCMULTA.Value;
                   case StrToInt(s_bancoPROTESTO.AsString) of
-                    // 00: TItulo.DataProtesto := cobBradesco;// 00 - Sem de instruções
-                    01: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,1); //01 - Cobrar juros (Dispensável se informado o valor a ser cobrado por dia de atraso).
-                    03: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,3);//03 - Protestar no 3º dia útil após vencido
-                    04: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,4);//04 - Protestar no 4º dia útil após vencido
-                    05: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,5);//05 - Protestar no 5º dia útil após vencido
+                    // 00: TItulo.DataProtesto := cobBradesco;// 00 - Sem de instruï¿½ï¿½es
+                    01: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,1); //01 - Cobrar juros (Dispensï¿½vel se informado o valor a ser cobrado por dia de atraso).
+                    03: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,3);//03 - Protestar no 3ï¿½ dia ï¿½til apï¿½s vencido
+                    04: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,4);//04 - Protestar no 4ï¿½ dia ï¿½til apï¿½s vencido
+                    05: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,5);//05 - Protestar no 5ï¿½ dia ï¿½til apï¿½s vencido
                     //06: TItulo.DataProtesto :=  //06 - Indica Protesto em dias corridos, com prazo de 6 a 29, 35 ou 40 dias Corridos.
-                    //07: TItulo.DataProtesto :=  //07 - Não protestar
-                    10: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,10);//10 - Protestar no 10º dia corrido após vencido
-                    15: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,15);//15 - Protestar no 15º dia corrido após vencido
-                    20: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,20);//20 - Protestar no 20º dia corrido após vencido
-                    //22: TItulo.DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,21)//22 - Conceder desconto só até a data estipulada
-                    25: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,25);//25 - Protestar no 25º dia corrido após vencido
-                    30: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,30);//30 - Protestar no 30º dia corrido após vencido
-                    45: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,45);//45 - Protestar no 45º dia corrido após vencido
+                    //07: TItulo.DataProtesto :=  //07 - Nï¿½o protestar
+                    10: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,10);//10 - Protestar no 10ï¿½ dia corrido apï¿½s vencido
+                    15: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,15);//15 - Protestar no 15ï¿½ dia corrido apï¿½s vencido
+                    20: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,20);//20 - Protestar no 20ï¿½ dia corrido apï¿½s vencido
+                    //22: TItulo.DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,21)//22 - Conceder desconto sï¿½ atï¿½ a data estipulada
+                    25: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,25);//25 - Protestar no 25ï¿½ dia corrido apï¿½s vencido
+                    30: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,30);//30 - Protestar no 30ï¿½ dia corrido apï¿½s vencido
+                    45: DataProtesto :=  IncDay(ds_crDATAVENCIMENTO.AsDateTime,45);//45 - Protestar no 45ï¿½ dia corrido apï¿½s vencido
                   else
                     DataProtesto := ds_crDATAVENCIMENTO.AsDateTime;
                   end;
@@ -696,20 +696,21 @@ begin
               //Titulo.Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO2.AsString;
               //230/01/2026 Mensagem.Text  := Titulo.Mensagem.Text + 'Valor Juros por Dia ' + FormatCurr('R$ #,##0.00', ((ds_crVALOR_RESTO.AsFloat * ((s_bancoPERCMULTA.AsFloat/30)/100)))); // val_dia ;
               Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO2.AsString;
-              //Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO3.AsString;
+              Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO3.AsString;
+
               Mensagem.Text  := Titulo.Mensagem.Text + s_bancoINSTRUCAO4.AsString;
 
               LocalPagamento := s_bancoLOCALPGTO.AsString;
 
               if (s_bancoN_BANCO.AsString = '001') then
               begin
-                //Titulo.LocalPagamento :=  'PAGÁVEL EM QUALQUER BANCO ATÉ O VENCIMENTO';
+                //Titulo.LocalPagamento :=  'PAGï¿½VEL EM QUALQUER BANCO ATï¿½ O VENCIMENTO';
                 ACBrBoleto1.Cedente.Modalidade := s_bancoVARIACAO.AsString;
               end;
 
               if (s_bancoN_BANCO.AsString = '341') then
               begin
-                LocalPagamento :=  'Até o vencimento, preferencialmente no Itaú e Após o vencimento, somente no Itaú';
+                LocalPagamento :=  'Atï¿½ o vencimento, preferencialmente no Itaï¿½ e Apï¿½s o vencimento, somente no Itaï¿½';
               end;
               //ACBrBoleto1.AdicionarMensagensPadroes(Titulo,Mensagem);
            end;
@@ -726,7 +727,7 @@ begin
                 BANCO_SELECIONADO;
              except
                 dm.sqlsisAdimin.Rollback(TD); //on failure, undo the changes}
-                MessageDlg('Erro no sistema, o Codigo do Boleto não foi atualizado'+#13+#10+'        abra o cadastro do banco e digite o numero '+#13+#10+'                        do ultimo boleto.', mtError,
+                MessageDlg('Erro no sistema, o Codigo do Boleto nï¿½o foi atualizado'+#13+#10+'        abra o cadastro do banco e digite o numero '+#13+#10+'                        do ultimo boleto.', mtError,
                     [mbOk], 0);
              end;
            end;
@@ -741,7 +742,7 @@ begin
               dm.sqlsisAdimin.Commit(TD);
            except
               dm.sqlsisAdimin.Rollback(TD); //on failure, undo the changes}
-              MessageDlg('Erro no sistema, o Codigo do Boleto não foi atualizado'+#13+#10+'        abra o cadastro do banco e digite o numero '+#13+#10+'                        do ultimo boleto.', mtError,
+              MessageDlg('Erro no sistema, o Codigo do Boleto nï¿½o foi atualizado'+#13+#10+'        abra o cadastro do banco e digite o numero '+#13+#10+'                        do ultimo boleto.', mtError,
                   [mbOk], 0);
            end;
           // if(s_banco.Active) then
@@ -759,7 +760,7 @@ begin
 
    ACBrBoleto1.ListadeBoletos.Clear;
    ACBrBoleto1.ACBrBoletoFC.DirLogo := edt2.Text;
-//   Parametros usatos no botão remessa na impressao do boleto não é preciso
+//   Parametros usatos no botï¿½o remessa na impressao do boleto nï¿½o ï¿½ preciso
 //   ACBrBoleto1.DirArqRemessa := edt1.Text;
 //   ACBrBoleto1.DirArqRetorno := edt3.Text;
 
@@ -768,7 +769,7 @@ begin
 
   // Busco os dados do Banco
   BANCO_SELECIONADO;
-  if (s_bancoLAYOUT_BL.AsString = 'Carnê') then
+  if (s_bancoLAYOUT_BL.AsString = 'Carnï¿½') then
     ACBrBoleto1.ACBrBoletoFC.LayOut := lCarne;
   if (s_bancoLAYOUT_BL.AsString = 'Boleto') then
     ACBrBoleto1.ACBrBoletoFC.LayOut := lPadrao;
@@ -822,7 +823,7 @@ begin
 
   if (id_banco = 0) then
   begin
-    showmessage('Banco não Localizado/Cadastrado');
+    showmessage('Banco nï¿½o Localizado/Cadastrado');
     exit;
   end;
 
@@ -832,7 +833,7 @@ begin
   s_banco.Open;
   if (s_banco.IsEmpty) then
   begin
-    showmessage('Banco não cadastrado');
+    showmessage('Banco nï¿½o cadastrado');
     exit;
   end;
 
@@ -858,7 +859,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -867,14 +868,14 @@ begin
   begin
     ACBrBoleto1.Banco.Numero := 104;
     ACBrBoleto1.Banco.Digito := 9;
-    ACBrBoleto1.Banco.Nome := 'Caixa Econômica Federal';
+    ACBrBoleto1.Banco.Nome := 'Caixa Econï¿½mica Federal';
     if (s_banco.Active) then
       s_banco.Close;
     s_banco.Params[0].AsString := '104';
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -892,7 +893,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -909,7 +910,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -927,7 +928,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -945,7 +946,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -963,7 +964,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -981,7 +982,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -999,7 +1000,7 @@ begin
     s_banco.Open;
     if (s_banco.IsEmpty) then
     begin
-      showmessage('Banco não cadastrado');
+      showmessage('Banco nï¿½o cadastrado');
       exit;
     end;
   end;
@@ -1040,7 +1041,7 @@ begin
 
   BANCO_SELECIONADO;
 
-  if (s_bancoLAYOUT_BL.AsString = 'Carnê') then
+  if (s_bancoLAYOUT_BL.AsString = 'Carnï¿½') then
     ACBrBoleto1.ACBrBoletoFC.LayOut := lCarne;
   //if (s_bancoLAYOUT_BL.AsString = 'Boleto') then
   //  ACBrBoleto1.ACBrBoletoFC.LayOut := lPadrao;
@@ -1082,7 +1083,7 @@ end;
 
 function TF_Boletos.RemoveAcento(Str: string): string;
 const
-  ComAcento = 'àâêôûãõáéíóúçüÀÂÊÔÛÃÕÁÉÍÓÚÇÜ';
+  ComAcento = 'ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½';
   SemAcento = 'aaeouaoaeioucuAAEOUAOAEIOUCU';
 var
    x: Integer;

@@ -498,7 +498,7 @@ object fNFCe: TfNFCe
           Height = 21
           Style = csDropDownList
           Anchors = [akLeft, akTop, akRight]
-          ItemHeight = 13
+          ItemHeight = 0
           TabOrder = 2
         end
         object cbxPorta: TComboBox
@@ -507,7 +507,7 @@ object fNFCe: TfNFCe
           Width = 138
           Height = 21
           Anchors = [akLeft, akTop, akRight]
-          ItemHeight = 13
+          ItemHeight = 0
           TabOrder = 3
         end
         object cbxPagCodigo: TComboBox
@@ -517,7 +517,7 @@ object fNFCe: TfNFCe
           Height = 21
           Style = csDropDownList
           Anchors = [akLeft, akTop, akRight]
-          ItemHeight = 13
+          ItemHeight = 0
           TabOrder = 4
         end
         object seColunas: TSpinEdit
@@ -612,7 +612,7 @@ object fNFCe: TfNFCe
         Width = 160
         Height = 21
         Style = csDropDownList
-        ItemHeight = 13
+        ItemHeight = 0
         TabOrder = 10
         OnChange = cbXmlSignLibChange
       end
@@ -622,7 +622,7 @@ object fNFCe: TfNFCe
         Width = 160
         Height = 21
         Style = csDropDownList
-        ItemHeight = 13
+        ItemHeight = 0
         TabOrder = 11
         OnChange = cbHttpLibChange
       end
@@ -632,7 +632,7 @@ object fNFCe: TfNFCe
         Width = 160
         Height = 21
         Style = csDropDownList
-        ItemHeight = 13
+        ItemHeight = 0
         TabOrder = 12
         OnChange = cbCryptLibChange
       end
@@ -642,7 +642,7 @@ object fNFCe: TfNFCe
         Width = 160
         Height = 21
         Style = csDropDownList
-        ItemHeight = 13
+        ItemHeight = 0
         TabOrder = 13
         OnChange = cbSSLLibChange
       end
@@ -653,7 +653,7 @@ object fNFCe: TfNFCe
         Height = 21
         Hint = 'Depende de configura'#231#227'o de  SSL.HttpLib'
         Style = csDropDownList
-        ItemHeight = 13
+        ItemHeight = 0
         TabOrder = 14
         OnChange = cbSSLTypeChange
       end

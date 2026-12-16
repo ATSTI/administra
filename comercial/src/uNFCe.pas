@@ -6,7 +6,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ACBrNFe, StdCtrls, FMTBcd, DBClient, Provider, DB, SqlExpr,
   ExtCtrls, MaskUtils, ACBrBase, ACBrValidador, StrUtils, DBXpress, ACBrDFe,
-  pcnConversaoNFe, pcnConversao,pcnNFe, ACBrUtil, ACBrNFeDANFEClass,
+  pcnConversaoNFe, pcnConversao, ACBrNFE.classes, ACBrUtil, ACBrNFeDANFEClass,
   ACBrNFeDANFeRLClass, ComCtrls, Buttons, ACBrDfeSSL, ACBrNFeDANFeESCPOS,
   ACBrPosPrinter, Spin, IniFiles,TypInfo, OleCtrls, SHDocVw,
   ACBrDANFCeFortesFr, Mask, JvExMask, JvToolEdit,
@@ -519,21 +519,21 @@ begin
 
   vSincrono := '1';
   Sincrono := True;
-  //if not(InputQuery('WebServices Enviar', 'Envio Síncrono(1=Sim, 0=Não)', vSincrono)) then
+  //if not(InputQuery('WebServices Enviar', 'Envio Sï¿½ncrono(1=Sim, 0=Nï¿½o)', vSincrono)) then
   //  exit;
 
   vNumLote := '1';
 
   if Trim(vNumLote) = '' then
   begin
-    MessageDlg('Número do Lote inválido.',mtError,[mbok],0);
+    MessageDlg('Nï¿½mero do Lote invï¿½lido.',mtError,[mbok],0);
     exit;
   end;
 
   if (Trim(vSincrono) <> '1') and
      (Trim(vSincrono) <> '0') then
    begin
-     MessageDlg('Valor Inválido.',mtError,[mbok],0);
+     MessageDlg('Valor Invï¿½lido.',mtError,[mbok],0);
      exit;
    end;
 
@@ -635,8 +635,8 @@ begin
   ACBrNFe1.WebServices.Retorno.NFeRetorno.ProtNFe.Items[0].cStat
   ACBrNFe1.WebServices.Retorno.NFeRetorno.ProtNFe.Items[0].xMotivo }
 
-  ShowMessage('Nº do Protocolo de envio ' + ACBrNFe1.WebServices.Retorno.Protocolo);
-  ShowMessage('Nº do Recibo de envio ' + ACBrNFe1.WebServices.Retorno.Recibo);
+  ShowMessage('Nï¿½ do Protocolo de envio ' + ACBrNFe1.WebServices.Retorno.Protocolo);
+  ShowMessage('Nï¿½ do Recibo de envio ' + ACBrNFe1.WebServices.Retorno.Recibo);
 
   if (ACBrNFe1.NotasFiscais.Items[0].NFe.procNFe.cStat = 100) then
   begin
@@ -695,14 +695,14 @@ begin
 
   if (sEmpresa.IsEmpty) then
   begin
-    MessageDlg('Veja no cadastro da Empresa, se é o Centro de Custo 51, que está configurado.', mtWarning, [mbOK], 0);
+    MessageDlg('Veja no cadastro da Empresa, se ï¿½ o Centro de Custo 51, que estï¿½ configurado.', mtWarning, [mbOK], 0);
     exit;
   end;
 
 
   with ACBrNFe1.NotasFiscais.Add.NFe do
   begin
-    Ide.cNF       := GerarCodigoNumerico(StrToInt(NumNFe)); //Caso não seja preenchido será gerado um número aleatório pelo componente
+    Ide.cNF       := GerarCodigoNumerico(StrToInt(NumNFe)); //Caso nï¿½o seja preenchido serï¿½ gerado um nï¿½mero aleatï¿½rio pelo componente
     Ide.natOp     := 'VENDA';
     if (chkAvista.Checked) then
       Ide.indPag    := ipVista
@@ -723,7 +723,7 @@ begin
     //Ide.tpEmis    := TpcnTipoEmissao(cbFormaEmissao.ItemIndex); ;
     case rgAmbiente.ItemIndex of
       0: Ide.tpAmb := taProducao;
-      1: Ide.tpAmb := taHomologacao;  //Lembre-se de trocar esta variável quando for para ambiente de produção
+      1: Ide.tpAmb := taHomologacao;  //Lembre-se de trocar esta variï¿½vel quando for para ambiente de produï¿½ï¿½o
     end;
     if (Trim(sEmpresaUF.AsString) = 'SP') then
       Ide.cUF     := 35;
@@ -758,9 +758,9 @@ begin
     Emit.enderEmit.cPais   := 1058;
     Emit.enderEmit.xPais   := 'BRASIL';
     Emit.IEST              := '';
-    //      Emit.IM                := '2648800'; // Preencher no caso de existir serviços na nota
-    //      Emit.CNAE              := '6201500'; // Verifique na cidade do emissor da NFe se é permitido
-                                    // a inclusão de serviços na NFe
+    //      Emit.IM                := '2648800'; // Preencher no caso de existir serviï¿½os na nota
+    //      Emit.CNAE              := '6201500'; // Verifique na cidade do emissor da NFe se ï¿½ permitido
+                                    // a inclusï¿½o de serviï¿½os na NFe
 
     case rgRegime.ItemIndex of
       0: Emit.CRT := crtSimplesNacional;// (1-crtSimplesNacional, 2-crtSimplesExcessoReceita, 3-crtRegimeNormal)
@@ -780,7 +780,7 @@ begin
       Dest.EnderDest.cPais := 1058;
     end;
     {
-      //Dest.IE                := '687138770110'; //NFC-e não aceita IE
+      //Dest.IE                := '687138770110'; //NFC-e nï¿½o aceita IE
       Dest.ISUF              := cdsNFUF.AsString;
       Dest.xNome             := cdsNFRAZAOSOCIAL_1.AsString;
 
@@ -810,18 +810,18 @@ begin
 
   if (edtRecebimento.Text = '1-DINHEIRO') then
     tPag := fpDinheiro
-  else if ((edtRecebimento.Text = '2-CHEQUE') or (edtRecebimento.Text = '2-CHEQUE-PRÉ')) then
+  else if ((edtRecebimento.Text = '2-CHEQUE') or (edtRecebimento.Text = '2-CHEQUE-PRï¿½')) then
     tPag := fpCheque
-  else if (edtRecebimento.Text = '6-CARTÃO CRÉDITO') or
-          (edtRecebimento.Text = '18-VISA CRÉDITO') or
-          (edtRecebimento.Text = '20-MASTER CRÉDITO') then
+  else if (edtRecebimento.Text = '6-CARTï¿½O CRï¿½DITO') or
+          (edtRecebimento.Text = '18-VISA CRï¿½DITO') or
+          (edtRecebimento.Text = '20-MASTER CRï¿½DITO') then
   begin
     tPag := fpCartaoCredito;
     tpIntegra := tiPagNaoIntegrado;
   end
-  else if (edtRecebimento.Text = '7-CARTÃO DÉBITO') or
-          (edtRecebimento.Text = '19-VISA DÉBITO') or
-          (edtRecebimento.Text = '21-MASTER DÉBITO') then
+  else if (edtRecebimento.Text = '7-CARTï¿½O Dï¿½BITO') or
+          (edtRecebimento.Text = '19-VISA Dï¿½BITO') or
+          (edtRecebimento.Text = '21-MASTER Dï¿½BITO') then
   begin
     tPag := fpCartaoDebito;
     tpIntegra := tiPagNaoIntegrado;
@@ -845,15 +845,15 @@ end;
       tPag := fpCreditoLoja;
       if (edtRecebimento.Text = '1-DINHEIRO') then
         tPag := fpDinheiro
-      else if ((edtRecebimento.Text = '2-CHEQUE') or (edtRecebimento.Text = '2-CHEQUE-PRÉ')) then
+      else if ((edtRecebimento.Text = '2-CHEQUE') or (edtRecebimento.Text = '2-CHEQUE-PRï¿½')) then
         tPag := fpCheque
-      else if (edtRecebimento.Text = '6-CARTÃO CRÉDITO') or
-        (edtRecebimento.Text = '18-VISA CRÉDITO') or
-        (edtRecebimento.Text = '20-MASTER CRÉDITO') then
+      else if (edtRecebimento.Text = '6-CARTï¿½O CRï¿½DITO') or
+        (edtRecebimento.Text = '18-VISA CRï¿½DITO') or
+        (edtRecebimento.Text = '20-MASTER CRï¿½DITO') then
         tPag := fpCartaoCredito
-      else if (edtRecebimento.Text = '7-CARTÃO DÉBITO') or
-        (edtRecebimento.Text = '19-VISA DÉBITO') or
-        (edtRecebimento.Text = '21-MASTER DÉBITO') then
+      else if (edtRecebimento.Text = '7-CARTï¿½O Dï¿½BITO') or
+        (edtRecebimento.Text = '19-VISA Dï¿½BITO') or
+        (edtRecebimento.Text = '21-MASTER Dï¿½BITO') then
         tPag := fpCartaoDebito
         tpIntegra := tiPagNaoIntegrado;
       else
@@ -883,13 +883,13 @@ end;
     end;
 
 
-//Adicionando Serviços
+//Adicionando Serviï¿½os
 {      with Det.Add do
        begin
-         Prod.nItem    := 1; // Número sequencial, para cada item deve ser incrementado
+         Prod.nItem    := 1; // Nï¿½mero sequencial, para cada item deve ser incrementado
          Prod.cProd    := '123457';
          Prod.cEAN     := '';
-         Prod.xProd    := 'Descrição do Serviço';
+         Prod.xProd    := 'Descriï¿½ï¿½o do Serviï¿½o';
          Prod.NCM      := '99';
          Prod.EXTIPI   := '';
          Prod.CFOP     := '5933';
@@ -907,9 +907,9 @@ end;
          Prod.vSeg      := 0;
          Prod.vDesc     := 0;
 
-         infAdProd      := 'Informação Adicional do Serviço';
+         infAdProd      := 'Informaï¿½ï¿½o Adicional do Serviï¿½o';
 
-//Grupo para serviços
+//Grupo para serviï¿½os
             with Imposto.ISSQN do
              begin
                cSitTrib  := ISSQNcSitTribNORMAL;
@@ -917,7 +917,7 @@ end;
                vAliq     := 2;
                vISSQN    := 2;
                cMunFG    := 3554003;
-               cListServ := 1402; // Preencha este campo usando a tabela disponível
+               cListServ := 1402; // Preencha este campo usando a tabela disponï¿½vel
                                // em http://www.planalto.gov.br/Ccivil_03/LEIS/LCP/Lcp116.htm
              end;
        end ;
@@ -955,7 +955,7 @@ end;
       Total.retTrib.vBCRetPrev := 0;
       Total.retTrib.vRetPrev   := 0;}
 
-   //   Transp.modFrete := mfSemFrete; // NFC-e não pode ter FRETE
+   //   Transp.modFrete := mfSemFrete; // NFC-e nï¿½o pode ter FRETE
 
 {      Cobr.Fat.nFat  := 'Numero da Fatura';
       Cobr.Fat.vOrig := 100 ;
@@ -1029,7 +1029,7 @@ begin
       contaItens := contaItens + 1;
       with Det.Add do
       begin
-        Prod.nItem    := contaItens; // Número sequencial, para cada item deve ser incrementado
+        Prod.nItem    := contaItens; // Nï¿½mero sequencial, para cada item deve ser incrementado
 
         if (dm.mascaraProduto <> '') then
           Prod.cProd    := FormatMaskText(dm.mascaraProduto+';0;_', cdsItensNFCODPRO.AsString)
@@ -1094,7 +1094,7 @@ begin
           begin
             if (cdsItensNFORIGEM.IsNull) then
             begin
-              MessageDlg('Origem do Produto(CADASTRO PRODUTO) não informado, Cod. Prod: ' + cdsItensNFCODPRO.AsString, mtError, [mbOK], 0);
+              MessageDlg('Origem do Produto(CADASTRO PRODUTO) nï¿½o informado, Cod. Prod: ' + cdsItensNFCODPRO.AsString, mtError, [mbOK], 0);
               //exit;
             end;
 
@@ -1184,17 +1184,17 @@ begin
 
             orig  := cdsItensNFORIGEM.AsVariant;                       //ORIGEM DO PRODUTO
             modBC := BC;                                              //MODO DE BASE DE CALCULO (0) POR %
-            //Não carregar ICMS para Simples Nacional
+            //Nï¿½o carregar ICMS para Simples Nacional
             if not ((ACBrNFe1.NotasFiscais.Items[0].NFe.Emit.CRT = crtSimplesNacional) and (cdsItensNFCSOSN.AsString <> '900')) then
             begin
               vBC := cdsItensNFVLR_BASEICMS.AsVariant;                //VALOR DA BASE DE CALCULO
               pICMS := cdsItensNFICMS.AsVariant;                     //ALIQUOTA DO ICMS
               vICMS := cdsItensNFVALOR_ICMS.AsVariant;                  //VALOR DO ICMS
             end;
-            modBCST :=  BCST;                                         //MODO DE BASE DE CALCULO SUBST. TRIBUTÁRIA(4) POR %
+            modBCST :=  BCST;                                         //MODO DE BASE DE CALCULO SUBST. TRIBUTï¿½RIA(4) POR %
             vBCST := 0;
             if (not cdsItensNFICMS_SUBSTD.IsNull) then
-              vBCST :=    cdsItensNFICMS_SUBSTD.AsVariant;                 //VALOR DA BASE DE CALCULO DA SUBST. TRIBUTÁRIA
+              vBCST :=    cdsItensNFICMS_SUBSTD.AsVariant;                 //VALOR DA BASE DE CALCULO DA SUBST. TRIBUTï¿½RIA
 
             if (cdsItensNFCFOP.AsString <> '') then
             begin
@@ -1205,11 +1205,11 @@ begin
               if (cdsItensNFICMS_SUBSTD.IsNull) then
                 pRedBCST := 0
               else
-                pRedBCST := cdsItensNFICMS_SUBSTD.AsVariant;                 //ALIQUOTA DA REDUÇÃO DA BASE DE CALCULO DA SUBST. TRIBUTÁRIA
+                pRedBCST := cdsItensNFICMS_SUBSTD.AsVariant;                 //ALIQUOTA DA REDUï¿½ï¿½O DA BASE DE CALCULO DA SUBST. TRIBUTï¿½RIA
               if (cdsItensNFICMS_SUBSTD.IsNull) then
                 pICMSST := 0
               else
-                pICMSST :=  cdsItensNFICMS_SUBSTD.AsVariant;                    //ALIQUOTA DO ICMS DA SUBST. TRIBUTÁRIA
+                pICMSST :=  cdsItensNFICMS_SUBSTD.AsVariant;                    //ALIQUOTA DO ICMS DA SUBST. TRIBUTï¿½RIA
             end
             else begin
               if (cdsItensNFICMS_SUBST.IsNull) then
@@ -1219,21 +1219,21 @@ begin
               if (cdsItensNFICMS_SUBSTD.IsNull) then
                 pRedBCST := 0
               else
-                pRedBCST := cdsItensNFICMS_SUBSTD.AsVariant;                 //ALIQUOTA DA REDUÇÃO DA BASE DE CALCULO DA SUBST. TRIBUTÁRIA
+                pRedBCST := cdsItensNFICMS_SUBSTD.AsVariant;                 //ALIQUOTA DA REDUï¿½ï¿½O DA BASE DE CALCULO DA SUBST. TRIBUTï¿½RIA
               if (cdsItensNFICMS_SUBST.IsNull) then
                 pICMSST := 0
               else
-                pICMSST := cdsItensNFICMS_SUBST.AsVariant;                    //ALIQUOTA DO ICMS DA SUBST. TRIBUTÁRIA
+                pICMSST := cdsItensNFICMS_SUBST.AsVariant;                    //ALIQUOTA DO ICMS DA SUBST. TRIBUTï¿½RIA
             end;
 
             //if (sCFOPREDUCAO.IsNull) then
             pRedBC := 0;
             //else
-            //  pRedBC :=   sCFOPREDUCAO.AsVariant;                          //ALIQUOTA DA REDUÇÃO DA BASE DE CALCULO
+            //  pRedBC :=   sCFOPREDUCAO.AsVariant;                          //ALIQUOTA DA REDUï¿½ï¿½O DA BASE DE CALCULO
             if (cdsItensNFICMS_SUBST.isnull) then
               vICMSST := 0
             else
-              vICMSST :=  cdsItensNFICMS_SUBST.AsVariant;                  //VALOR DO ICMS DA SUBST. TRIBUTÁRIA
+              vICMSST :=  cdsItensNFICMS_SUBST.AsVariant;                  //VALOR DO ICMS DA SUBST. TRIBUTï¿½RIA
           end;
           //ICMS.orig    := oeNacional;
           //ICMS.modBC   := dbiValorOperacao;
@@ -1282,14 +1282,14 @@ begin
             vCOFINS   := 0;
           end;
 
-          //Grupo para serviços
+          //Grupo para serviï¿½os
           {with ISSQN do
           begin
             vBC       := 0;
             vAliq     := 0;
             vISSQN    := 0;
             cMunFG    := 0;
-            cListServ := 1402; // Preencha este campo usando a tabela disponível
+            cListServ := 1402; // Preencha este campo usando a tabela disponï¿½vel
                             // em http://www.planalto.gov.br/Ccivil_03/LEIS/LCP/Lcp116.htm
           {end;}
         end;
@@ -1415,7 +1415,7 @@ begin
 
   if (dm.cds_parametro.IsEmpty) then
   begin
-    MessageDlg('Cadastre: '+#13+#10+''+#13+#10+'Natureza Operação : 30 para Nota Fiscal Consumidor;'+#13+#10+''+#13+#10+'Série                         : para ser usada na NFCe;'+#13+#10+''+#13+#10+'Parametro                : SERIENFCe com a série criada no campo D1;', mtWarning, [mbOK], 0);
+    MessageDlg('Cadastre: '+#13+#10+''+#13+#10+'Natureza Operaï¿½ï¿½o : 30 para Nota Fiscal Consumidor;'+#13+#10+''+#13+#10+'Sï¿½rie                         : para ser usada na NFCe;'+#13+#10+''+#13+#10+'Parametro                : SERIENFCe com a sï¿½rie criada no campo D1;', mtWarning, [mbOK], 0);
     exit;
   end;
 
@@ -1437,7 +1437,7 @@ begin
       NFCe_numNf   := dmnf.scds_serie_procULTIMO_NUMERO.AsInteger+1;
     end
     else begin
-      MessageDlg('Cadastre: '+#13+#10+''+#13+#10+'Natureza Operação : 30 para Nota Fiscal Consumidor;'+#13+#10+''+#13+#10+'Série                         : para ser usada na NFCe;'+#13+#10+''+#13+#10+'Parametro                : SERIENFCe com a série criada no campo D1;', mtWarning, [mbOK], 0);
+      MessageDlg('Cadastre: '+#13+#10+''+#13+#10+'Natureza Operaï¿½ï¿½o : 30 para Nota Fiscal Consumidor;'+#13+#10+''+#13+#10+'Sï¿½rie                         : para ser usada na NFCe;'+#13+#10+''+#13+#10+'Parametro                : SERIENFCe com a sï¿½rie criada no campo D1;', mtWarning, [mbOK], 0);
       exit;
     end;
     }
@@ -1520,7 +1520,6 @@ begin
     caminho_certificado := INI.ReadString('NFCe1','Caminho_certificado','');
     senha_certificado := INI.ReadString('NFCe1','Senha_certificado','');
     rbPorMes.Checked := INI.ReadBool('NFCe1','SepararPorMES', True);
-
 
   finally
      INI.Free ;
@@ -1763,7 +1762,7 @@ begin
 
   //vSincrono := '1';
   //Sincrono := True;
-  //if not(InputQuery('WebServices Enviar', 'Envio Síncrono(1=Sim, 0=Não)', vSincrono)) then
+  //if not(InputQuery('WebServices Enviar', 'Envio Sï¿½ncrono(1=Sim, 0=Nï¿½o)', vSincrono)) then
   //  exit;
 
   //vNumLote := '1';
@@ -1832,7 +1831,8 @@ begin
     lblCancelamento.Caption := 'Gerando xml ' + DateTimeToStr(now);
     Try
       ACBrNFe1.EventoNFe.GerarXML;
-      ACBrNFe1.EventoNFe.Gerador.SalvarArquivo('C:\home\evento.xml');
+      //ACBrNFe1.EventoNFe.Gerador.SalvarArquivo('C:\home\evento.xml');
+      ACBrNFe1.EventoNFe.Document.SavetoFile('C:\home\evento.xml');
     Except
       ShowMessage('Erro para Gravar o XML : ' +
         AcbrNfe1.Configuracoes.Arquivos.PathSalvar);
@@ -1931,12 +1931,12 @@ begin
    end;
    if (edNumIni.Text = '') then
    begin
-     ShowMessage('Preencha o Número Inicial');
+     ShowMessage('Preencha o Nï¿½mero Inicial');
       exit;
    end;
    if (edNumFim.Text = '') then
    begin
-     ShowMessage('Preencha o Número Final');
+     ShowMessage('Preencha o Nï¿½mero Final');
       exit;
    end;
 
@@ -1967,7 +1967,7 @@ begin
     //pgRespostas.ActivePageIndex := 1;
 
     Memo1.Lines.Append('');
-    Memo1.Lines.Append('Inutilização');
+    Memo1.Lines.Append('Inutilizaï¿½ï¿½o');
     Memo1.Lines.Append('tpAmb: '    +TpAmbToStr(ACBrNFe1.WebServices.Inutilizacao.tpAmb));
     Memo1.Lines.Append('verAplic: ' +ACBrNFe1.WebServices.Inutilizacao.verAplic);
     Memo1.Lines.Append('cStat: '    +IntToStr(ACBrNFe1.WebServices.Inutilizacao.cStat));

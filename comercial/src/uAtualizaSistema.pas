@@ -1630,7 +1630,7 @@ begin
       executaDDL('VENDA', 'VALOR_ST', 'double precision');
       executaScript('nfe_fatura108.sql');
       mudaVersao('1.0.0.108');
-    end;// Fim Ataulização Versao 1.0.0.108
+    end;// Fim Ataulizaï¿½ï¿½o Versao 1.0.0.108
 
     if (versaoSistema = '1.0.0.108') then
     begin
@@ -1850,7 +1850,7 @@ begin
         dm.sqlsisAdimin.Commit(TD);
       except
         dm.sqlsisAdimin.Rollback(TD);
-        MessageDlg('Há Pedido(s) com multiplas Vendas', mtWarning, [mbOK], 0);
+        MessageDlg('Hï¿½ Pedido(s) com multiplas Vendas', mtWarning, [mbOK], 0);
       end;
 
       dm.sqlsisAdimin.StartTransaction(TD);
@@ -1859,7 +1859,7 @@ begin
         dm.sqlsisAdimin.Commit(TD);
       except
         dm.sqlsisAdimin.Rollback(TD);
-        MessageDlg('Há Pedido(s) com multiplas Compras', mtWarning, [mbOK], 0);
+        MessageDlg('Hï¿½ Pedido(s) com multiplas Compras', mtWarning, [mbOK], 0);
       end;
 
       MessageDlg('Execute o script TB_IBPT.sql', mtInformation, [mbOK], 0);
@@ -2207,12 +2207,12 @@ begin
         //TpcnDestinoOperacao = (doInterna, doInterestadual, doExterior);
         EXECUTADDL('NOTAFISCAL', 'NFE_FORMATODANFE', 'VARCHAR(20)');
 
-          0=Sem geração de DANFE;
+          0=Sem geraï¿½ï¿½o de DANFE;
           1=DANFE normal, Retrato;
           2=DANFE normal, Paisagem;
           3=DANFE Simplificado;
           4=DANFE NFC-e;
-          5=DANFE NFC-e em mensagem eletrônica.
+          5=DANFE NFC-e em mensagem eletrï¿½nica.
         EXECUTADDL('NOTAFISCAL', 'NFE_TIPOEMISSAO', 'VARCHAR(15)');
         //TpcnTipoEmissao = (teNormal, teContingencia, teSCAN, teDPEC, teFSDA, teSVCAN, teSVCRS, teSVCSP, teOffLine);
         EXECUTADDL('NOTAFISCAL', 'NFE_INDFINAL', 'VARCHAR(20)'); // TpcnConsumidorFinal = (cfNao, cfConsumidorFinal); 0=Normal; 1=Consumidor final;
@@ -2405,7 +2405,7 @@ begin
         end;
       end
       else begin
-        MessageDlg('Arquivo cest.sql não encontrato.', mtError, [mbOK], 0);
+        MessageDlg('Arquivo cest.sql nï¿½o encontrato.', mtError, [mbOK], 0);
         exit;
       end;
       //AtualizandoScript('4.0.0.10');
@@ -2693,7 +2693,8 @@ begin
            ', TITULO                 CHAR( 5 ) ' +
            ', VALOR                  CHAR( 11 )' +
            ', CENTAVOS               CHAR( 2 ) ' +
-           ', VALORPG                CHAR( 11 )' +           ', CENTAVOSPG             CHAR( 2 )' +
+           ', VALORPG                CHAR( 11 )' +
+           ', CENTAVOSPG             CHAR( 2 )' +
            ', DATA                   VARCHAR( 8 )' +
            ', VALOR_JUROS            CHAR( 11 )' +
            ', CENTAVOS_JUROS         CHAR( 2 )' +
@@ -2729,8 +2730,6 @@ begin
       EXECUTADDL('UCTABUSERSLOGGED ', 'NOMEEMPRESA', 'VARCHAR(80)');
       mudaVersao('4.6.0.49');
     end;
-    }
-   end;
 
     if (versaoSistema = '4.6.0.49') then
     begin
@@ -2774,30 +2773,10 @@ begin
       ExecutaScript('trg_calcula_icms_st.sql');
       mudaVersao('4.6.0.112');
     end;
-
-    if (versaoSistema = '4.6.0.50') then
+     if (versaoSistema = '4.6.0.50') then
     begin
       mudaVersao('4.6.0.112');
     end;
-
-    if (versaoSistema = '4.6.0.112') then
-    begin
-      EXECUTADDL('CLASSIFICACAOFISCALPRODUTO','CBENEF','CHAR(10)');
-      EXECUTADDL('CLASSIFICACAOFISCALNCM','CBENEF','CHAR(10)');
-      EXECUTADDL('ESTADO_ICMS','CBENEF','CHAR(10)');
-      EXECUTADDL('MOVIMENTODETALHE','CBENEF','CHAR(10)');
-      EXECUTADDL('EMPRESA','CBENEF','CHAR(10)');
-    end;
-
-
-    if (versaoSistema = '4.6.0.112') then
-    begin
-         dm.sqlsisAdimin.StartTransaction(TD);
-        dm.sqlsisAdimin.ExecuteDirect('alter TABLE DECLARACAOIMPORTACAO alter column DI_NUMDI  type  VARCHAR(20)');
-        dm.sqlsisAdimin.Commit(TD);
-
-      end;
-
     //try
     //  IniAtualiza := TIniFile.Create(ExtractFilePath(Application.ExeName) + 'atualiza.ini');
     //  IniAtualiza.WriteString('Atualizador','data',FormatDateTime('dd/mm/yyyy',now));

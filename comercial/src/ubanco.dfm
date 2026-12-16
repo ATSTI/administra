@@ -241,8 +241,8 @@ inherited fbanco: Tfbanco
     Transparent = True
   end
   inherited MMJPanel1: TMMJPanel
-    Top = 557
-    Width = 698
+    Top = 614
+    Width = 699
     inherited btnGravar: TBitBtn
       Left = 180
     end

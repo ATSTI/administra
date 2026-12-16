@@ -250,7 +250,7 @@ begin
       dm.scds_produto_proc.Params[1].AsString := dbeCodpro.Text;
       dm.scds_produto_proc.Open;
       if dm.scds_produto_proc.IsEmpty then begin
-        MessageDlg('Código não cadastrado, deseja cadastra-ló ?', mtWarning,
+        MessageDlg('Cï¿½digo nï¿½o cadastrado, deseja cadastra-lï¿½ ?', mtWarning,
         [mbOk], 0);
         //btnProdutoProcura.Click;
         exit;
@@ -288,7 +288,7 @@ begin
 
         if (dm.codBarra = 'S') then // usa codigo de barra
         begin
-          // busca pelo código de barra
+          // busca pelo cï¿½digo de barra
           if dm.scds_produto_proc.Active then
             dm.scds_produto_proc.Close;
           sql := 'select CODPRODUTO, CODPRO, PRODUTO, UNIDADEMEDIDA, QTDE_PCT' +
@@ -305,14 +305,14 @@ begin
           dm.scds_produto_proc.Params[1].AsString := 'TODOSPRODUTOS';
           dm.scds_produto_proc.Open;
           if dm.scds_produto_proc.IsEmpty then begin
-             MessageDlg('Código não cadastrado, deseja cadastra-ló ?', mtWarning,
+             MessageDlg('Cï¿½digo nï¿½o cadastrado, deseja cadastra-lï¿½ ?', mtWarning,
             [mbOk], 0);
             //btnProdutoProcura.Click;
             exit;
           end;
         end
         else begin
-          // busca pelo código de barra
+          // busca pelo cï¿½digo de barra
           if dm.scds_produto_proc.Active then
             dm.scds_produto_proc.Close;
           dm.scds_produto_proc.Params[0].AsInteger := 0;
@@ -320,7 +320,7 @@ begin
           dm.scds_produto_proc.Open;
           if dm.scds_produto_proc.IsEmpty then
           begin
-             MessageDlg('Código não cadastrado, deseja cadastra-ló ?', mtWarning,
+             MessageDlg('Cï¿½digo nï¿½o cadastrado, deseja cadastra-lï¿½ ?', mtWarning,
             [mbOk], 0);
            // btnProdutoProcura.Click;
             exit;

@@ -335,7 +335,6 @@ begin
       str := str + ', REDUCAO_IBS = ' + FloatToStr(cdsClassFiscREDUCAO_IBS.AsFloat);
       str := str + ', REDUCAO_CBS = ' + FloatToStr(cdsClassFiscREDUCAO_CBS.AsFloat);
       str := str + ', CBENEF = ' + QuotedStr(cdsClassFiscCBENEF.AsString);
-
       str := str + ' WHERE COD_PROD = ' + IntToStr(cdsClassFiscCOD_PROD.AsInteger);
       str := str + ' AND CFOP = ' + QuotedStr(CFOP);
       str := str + ' AND UF = ' + QuotedStr(UF);
@@ -443,7 +442,7 @@ begin
     cdsProdCopia.Open;
     if (cdsProdCopia.IsEmpty) then
     begin
-      MessageDlg('Produto sem Tributação.', mtWarning, [mbOK], 0);
+      MessageDlg('Produto sem Tributaï¿½ï¿½o.', mtWarning, [mbOK], 0);
       exit;
     end;
     while not cdsProdCopia.Eof do
@@ -497,7 +496,7 @@ begin
     cdsNcm.Open;
     if (cdsNcm.IsEmpty) then
     begin
-      MessageDlg('NCM informado não tem Tributação.', mtWarning, [mbOK], 0);
+      MessageDlg('NCM informado nï¿½o tem Tributaï¿½ï¿½o.', mtWarning, [mbOK], 0);
       exit;
     end;
 
@@ -547,7 +546,7 @@ begin
 
   end;
   gbProduto.Visible := False;
-  MessageDlg('Cópia executado com sucesso.', mtInformation, [mbOK], 0);
+  MessageDlg('Cï¿½pia executado com sucesso.', mtInformation, [mbOK], 0);
 end;
 
 procedure TfClassificacaoFIscalProduto.BitBtn2Click(Sender: TObject);
@@ -573,7 +572,7 @@ begin
     cdsProdCopia.Open;
     if (cdsProdCopia.IsEmpty) then
     begin
-      MessageDlg('Tributação não localizada para este produto.', mtWarning, [mbOK], 0);
+      MessageDlg('Tributaï¿½ï¿½o nï¿½o localizada para este produto.', mtWarning, [mbOK], 0);
       exit;
     end;
     for I := 1 to 25 do
@@ -643,7 +642,7 @@ begin
     end; // fim do for
   end;
   gbGeraUF.Visible := False;
-  MessageDlg('Cópia executada com sucesso.', mtInformation, [mbOK], 0);
+  MessageDlg('Cï¿½pia executada com sucesso.', mtInformation, [mbOK], 0);
 
 end;
 
